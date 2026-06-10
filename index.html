@@ -199,6 +199,12 @@ p{margin:12px 0}
 .steps .step::before{counter-increment:step;content:counter(step);position:absolute;right:6px;top:6px;
   width:28px;height:28px;border-radius:8px;background:var(--extra-bg);border:1px solid var(--extra-bd);
   color:var(--extra);font-family:var(--mono);font-size:13px;display:grid;place-items:center;font-weight:700}
+/* Examples & Extra Practice → English / left-to-right */
+.box.ex .steps,.box.extra .steps{direction:ltr;text-align:left;font-family:var(--sans);line-height:1.7}
+.box.ex .steps .step,.box.extra .steps .step{padding:6px 8px 6px 44px}
+.box.ex .steps .step::before,.box.extra .steps .step::before{right:auto;left:6px}
+.box.ex .ar,.box.extra .ar{direction:ltr;text-align:left;font-family:var(--sans);font-size:16px;line-height:1.7}
+.box.ex .ar ol,.box.extra .ar ol,.box.ex .ar ul,.box.extra .ar ul{margin:6px 0 6px 24px}
 
 /* ---------- Tables (truth tables etc.) ---------- */
 .tbl-wrap{overflow-x:auto;margin:14px 0}
@@ -425,8 +431,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <li>\(3-x=5\). — declarative but <b>not a statement</b> (truth depends on \(x\))</li>
         <li>Take two aspirins. — <b>not a statement</b> (command)</li>
       </ul>
-      <div class="ar"><span class="lbl">القاعدة السريعة</span>
-        اسأل نفسك: هل يمكنني قول «هذه الجملة صحيحة» أو «خاطئة»؟ إن لم أستطع (سؤال، أمر، أو فيها مجهول) فهي ليست قضية.</div>
+      <div class="ar"><span class="lbl">Quick rule</span>
+        Ask yourself: can I say "this sentence is true" or "false"? If I can't (a question, a command, or it contains an unknown), then it is not a proposition.</div>
     </div>
 
     <div class="box extra">
@@ -434,10 +440,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Classify each sentence</div>
       <p>(a) “Riyadh is the capital of Saudi Arabia.” (b) “\(x+1>0\).” (c) “Please close the door.” (d) “\(7\) is a prime number.”</p>
       <div class="steps">
-        <div class="step"><b>(a)</b> جملة خبرية وقيمتها معروفة (صحيحة) ⟶ <span class="answer">قضية</span>.</div>
-        <div class="step"><b>(b)</b> تحتوي متغيرًا \(x\) غير محدد، لا نعرف صح/خطأ ⟶ <b>ليست قضية</b> (هي دالة قضوية).</div>
-        <div class="step"><b>(c)</b> أمر، لا يحتمل صح/خطأ ⟶ <b>ليست قضية</b>.</div>
-        <div class="step"><b>(d)</b> جملة خبرية صحيحة ⟶ <span class="answer">قضية</span>.</div>
+        <div class="step"><b>(a)</b> A declarative sentence with a known truth value (true) ⟶ <span class="answer">a proposition</span>.</div>
+        <div class="step"><b>(b)</b> Contains an unspecified variable \(x\); we cannot tell true/false ⟶ <b>not a proposition</b> (it is a propositional function).</div>
+        <div class="step"><b>(c)</b> A command; it has no true/false value ⟶ <b>not a proposition</b>.</div>
+        <div class="step"><b>(d)</b> A true declarative sentence ⟶ <span class="answer">a proposition</span>.</div>
       </div>
     </div>
 
@@ -446,8 +452,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">True or false propositions</div>
       <p>Give the truth value of: (a) \(2^{3}=8\); (b) “The moon is made of cheese.”</p>
       <div class="steps">
-        <div class="step">(a) \(2^3 = 8\) صحيح حسابيًا ⟶ القيمة <span class="answer">T (صح)</span>.</div>
-        <div class="step">(b) عبارة خبرية لكنها مخالفة للواقع ⟶ القيمة <span class="answer">F (خطأ)</span>. لاحظ أنها تبقى قضية لأن لها قيمة محددة.</div>
+        <div class="step">(a) \(2^3 = 8\) is arithmetically correct ⟶ value <span class="answer">T (true)</span>.</div>
+        <div class="step">(b) A declarative statement but contrary to fact ⟶ value <span class="answer">F (false)</span>. Note it is still a proposition because it has a definite truth value.</div>
       </div>
     </div>
 
@@ -524,10 +530,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Evaluate compound truth values</div>
       <p>Let \(p\): “\(5>3\)” (T) and \(q\): “\(4\) is odd” (F). Find \(p\wedge q\), \(p\vee q\), \(\neg q\).</p>
       <div class="steps">
-        <div class="step">نحدد القيم: \(p=T\)، \(q=F\).</div>
-        <div class="step">\(p\wedge q\): يلزم أن يكونا صحيحين معًا، و\(q\) خطأ ⟶ <span class="answer">F</span>.</div>
-        <div class="step">\(p\vee q\): يكفي أن يكون أحدهما صحيحًا، و\(p\) صحيح ⟶ <span class="answer">T</span>.</div>
-        <div class="step">\(\neg q\): نعكس قيمة \(q\) من خطأ إلى ⟶ <span class="answer">T</span>.</div>
+        <div class="step">Set the values: \(p=T\), \(q=F\).</div>
+        <div class="step">\(p\wedge q\): both must be true together, and \(q\) is false ⟶ <span class="answer">F</span>.</div>
+        <div class="step">\(p\vee q\): it is enough that one is true, and \(p\) is true ⟶ <span class="answer">T</span>.</div>
+        <div class="step">\(\neg q\): flip the value of \(q\) from false to ⟶ <span class="answer">T</span>.</div>
       </div>
     </div>
 
@@ -592,10 +598,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Converse/Inverse/Contrapositive</div>
       <div class="title">“If \(n\) is divisible by 4, then \(n\) is even.”</div>
       <div class="steps">
-        <div class="step">نعرّف: \(p\): \(n\) يقبل القسمة على ٤، \(q\): \(n\) زوجي.</div>
-        <div class="step"><b>العكس</b> \(q\to p\): إذا كان \(n\) زوجيًا فهو يقبل القسمة على ٤. (لاحظ أنها <b>غير صحيحة دائمًا</b>، مثل ٦).</div>
-        <div class="step"><b>المعاكس بالنقيض/العكس النقيضي</b> \(\neg q\to\neg p\): إذا لم يكن \(n\) زوجيًا فهو لا يقبل القسمة على ٤. (صحيح دائمًا — مكافئ للأصل).</div>
-        <div class="step"><b>النقيض</b> \(\neg p\to\neg q\): إذا لم يقبل \(n\) القسمة على ٤ فهو ليس زوجيًا. (غير صحيح دائمًا).</div>
+        <div class="step">Define: \(p\): \(n\) is divisible by 4, \(q\): \(n\) is even.</div>
+        <div class="step"><b>Converse</b> \(q\to p\): if \(n\) is even then it is divisible by 4. (Note this is <b>not always true</b>, e.g. 6.)</div>
+        <div class="step"><b>Contrapositive</b> \(\neg q\to\neg p\): if \(n\) is not even then it is not divisible by 4. (Always true — equivalent to the original.)</div>
+        <div class="step"><b>Inverse</b> \(\neg p\to\neg q\): if \(n\) is not divisible by 4 then it is not even. (Not always true.)</div>
       </div>
     </div>
 
@@ -651,7 +657,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <tr><td class="F">F</td><td class="T">T</td><td class="T">T</td><td class="T">T</td><td class="T">T</td></tr>
         <tr><td class="F">F</td><td class="F">F</td><td class="T">T</td><td class="T">T</td><td class="T">T</td></tr>
       </tbody></table></div>
-      <div class="ar"><span class="lbl">خطوات</span> نحسب \(\neg p\) أولًا، ثم \(q\vee\neg p\)، ثم الشرطية: تكون خطأ فقط في الصف الذي يكون فيه \(p=T\) والنتيجة \(=F\).</div>
+      <div class="ar"><span class="lbl">Steps</span> Compute \(\neg p\) first, then \(q\vee\neg p\), then the conditional: it is false only in the row where \(p=T\) and the result \(=F\).</div>
     </div>
 
     <h4 class="subhead">Logic &amp; Bit Operations</h4>
@@ -679,7 +685,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <tr><td>AND (∧)</td><td class="T">0100&nbsp;0101&nbsp;00</td></tr>
         <tr><td>XOR (⊕)</td><td class="T">1010&nbsp;1010&nbsp;11</td></tr>
       </tbody></table></div>
-      <div class="ar"><span class="lbl">الطريقة</span> ضع السلسلتين فوق بعضهما وطبّق العملية على كل عمود: OR تعطي ١ إذا وُجد ١، AND تعطي ١ إذا كان الاثنان ١، XOR تعطي ١ إذا اختلفا.</div>
+      <div class="ar"><span class="lbl">Method</span> Line the two strings up and apply the operation column by column: OR gives 1 if any bit is 1, AND gives 1 only if both are 1, XOR gives 1 if the bits differ.</div>
     </div>
 
     <!-- ===================== 1.2 ===================== -->
@@ -707,18 +713,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Translation</div>
       <div class="title">“You may board the plane if you have a ticket and a passport.”</div>
       <div class="steps">
-        <div class="step">نعرّف: \(b\): تستطيع الصعود للطائرة، \(t\): لديك تذكرة، \(s\): لديك جواز سفر.</div>
-        <div class="step">«إذا … تستطيع الصعود» تعني الشرط يؤدي إلى النتيجة: \((t\wedge s)\to b\).</div>
-        <div class="step">الناتج: <span class="answer">\((t\wedge s)\to b\)</span>.</div>
+        <div class="step">Define: \(b\): you can board the plane, \(t\): you have a ticket, \(s\): you have a passport.</div>
+        <div class="step">"If … you can board" means the condition implies the result: \((t\wedge s)\to b\).</div>
+        <div class="step">Result: <span class="answer">\((t\wedge s)\to b\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Translation</div>
       <div class="title">“The light is on if and only if the switch is up.”</div>
       <div class="steps">
-        <div class="step">نعرّف: \(L\): الضوء مضاء، \(s\): المفتاح لأعلى.</div>
-        <div class="step">«إذا وفقط إذا» تعني ثنائية الشرط: \(L\leftrightarrow s\).</div>
-        <div class="step">الناتج: <span class="answer">\(L\leftrightarrow s\)</span> — صحيحة عندما تتطابق حالتاهما.</div>
+        <div class="step">Define: \(L\): the light is on, \(s\): the switch is up.</div>
+        <div class="step">"If and only if" means the biconditional: \(L\leftrightarrow s\).</div>
+        <div class="step">Result: <span class="answer">\(L\leftrightarrow s\)</span> — true when their two states match.</div>
       </div>
     </div>
 
@@ -804,19 +810,19 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Prove an equivalence (no truth table)</div>
       <div class="title">Show \(\neg(p\to q)\equiv p\wedge\neg q\)</div>
       <div class="steps">
-        <div class="step">نبدأ من \(\neg(p\to q)\).</div>
-        <div class="step">نستخدم \(p\to q\equiv\neg p\vee q\): تصبح \(\neg(\neg p\vee q)\).</div>
-        <div class="step">بقانون دي مورغان: \(\neg(\neg p)\wedge\neg q\).</div>
-        <div class="step">بالنفي المزدوج: \(p\wedge\neg q\). إذن <span class="answer">\(\neg(p\to q)\equiv p\wedge\neg q\)</span>. ∎</div>
+        <div class="step">Start from \(\neg(p\to q)\).</div>
+        <div class="step">Use \(p\to q\equiv\neg p\vee q\): it becomes \(\neg(\neg p\vee q)\).</div>
+        <div class="step">By De Morgan's law: \(\neg(\neg p)\wedge\neg q\).</div>
+        <div class="step">By double negation: \(p\wedge\neg q\). Therefore <span class="answer">\(\neg(p\to q)\equiv p\wedge\neg q\)</span>. ∎</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Simplify</div>
       <div class="title">Simplify \((p\wedge q)\vee(p\wedge\neg q)\)</div>
       <div class="steps">
-        <div class="step">نخرج العامل المشترك \(p\) بقانون التوزيع: \(p\wedge(q\vee\neg q)\).</div>
-        <div class="step">بقانون النفي: \(q\vee\neg q\equiv T\).</div>
-        <div class="step">إذن \(p\wedge T\). بقانون المحايد: <span class="answer">\(=p\)</span>.</div>
+        <div class="step">Factor out the common \(p\) by the distributive law: \(p\wedge(q\vee\neg q)\).</div>
+        <div class="step">By the negation law: \(q\vee\neg q\equiv T\).</div>
+        <div class="step">So \(p\wedge T\). By the identity law: <span class="answer">\(=p\)</span>.</div>
       </div>
     </div>
 
@@ -910,18 +916,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Negate a quantified statement</div>
       <div class="title">Negate \(\forall x\,(x^2\ge 0)\) over the reals and simplify</div>
       <div class="steps">
-        <div class="step">نضع النفي: \(\neg\forall x\,(x^2\ge0)\).</div>
-        <div class="step">بقاعدة دي مورغان للمسوّرات: \(\exists x\,\neg(x^2\ge0)\).</div>
-        <div class="step">ننفي الداخل: \(\exists x\,(x^2<0)\).</div>
-        <div class="step">القيمة: العبارة الأصلية صحيحة، لذا نفيها <span class="answer">خطأ</span> (لا يوجد عدد حقيقي مربعه سالب).</div>
+        <div class="step">Apply the negation: \(\neg\forall x\,(x^2\ge0)\).</div>
+        <div class="step">By De Morgan's law for quantifiers: \(\exists x\,\neg(x^2\ge0)\).</div>
+        <div class="step">Negate the inside: \(\exists x\,(x^2&lt;0)\).</div>
+        <div class="step">Value: the original statement is true, so its negation is <span class="answer">false</span> (no real number has a negative square).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Translate &amp; evaluate</div>
       <div class="title">Domain = {1,2,3}, \(P(x)\): “\(x<3\)”. Find \(\forall x\,P(x)\) and \(\exists x\,P(x)\)</div>
       <div class="steps">
-        <div class="step">نفحص \(\forall\): \(P(1)=T,\ P(2)=T,\ P(3)=F\). وجود حالة خطأ ⟶ <span class="answer">\(\forall x\,P(x)=F\)</span>.</div>
-        <div class="step">نفحص \(\exists\): \(P(1)=T\) كافٍ ⟶ <span class="answer">\(\exists x\,P(x)=T\)</span>.</div>
+        <div class="step">Check \(\forall\): \(P(1)=T,\ P(2)=T,\ P(3)=F\). One false case exists ⟶ <span class="answer">\(\forall x\,P(x)=F\)</span>.</div>
+        <div class="step">Check \(\exists\): \(P(1)=T\) is enough ⟶ <span class="answer">\(\exists x\,P(x)=T\)</span>.</div>
       </div>
     </div>
 
@@ -1016,9 +1022,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Order &amp; meaning</div>
       <div class="title">Reals, \(P(x,y)\): “\(x&lt;y\)”. Compare \(\forall x\exists y\,P\) and \(\exists y\forall x\,P\)</div>
       <div class="steps">
-        <div class="step">\(\forall x\,\exists y\,(x&lt;y)\): لكل \(x\) نختار \(y=x+1\) فيكون \(x&lt;y\) ⟶ <span class="answer">صحيحة</span>.</div>
-        <div class="step">\(\exists y\,\forall x\,(x&lt;y)\): تحتاج \(y\) واحدًا أكبر من كل \(x\)؛ لا يوجد عدد أكبر من جميع الأعداد ⟶ <span class="answer">خاطئة</span>.</div>
-        <div class="step">الخلاصة: تبديل ترتيب \(\forall\) و\(\exists\) غيّر المعنى والقيمة.</div>
+        <div class="step">\(\forall x\,\exists y\,(x&lt;y)\): for every \(x\) choose \(y=x+1\), so \(x&lt;y\) ⟶ <span class="answer">true</span>.</div>
+        <div class="step">\(\exists y\,\forall x\,(x&lt;y)\): you would need a single \(y\) greater than every \(x\); no number exceeds all numbers ⟶ <span class="answer">false</span>.</div>
+        <div class="step">Conclusion: swapping the order of \(\forall\) and \(\exists\) changed the meaning and the truth value.</div>
       </div>
     </div>
     <div class="box extra">
@@ -1046,9 +1052,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Validity (Modus Ponens)</div>
       <div class="title">Premises: \(p\to q\) and \(p\). Conclusion: \(q\)</div>
       <div class="steps">
-        <div class="step">نفترض المقدمتين صحيحتين: \(p\to q=T\) و\(p=T\).</div>
-        <div class="step">من جدول الشرطية، إذا كان \(p=T\) و\(p\to q=T\) فلا بد أن \(q=T\).</div>
-        <div class="step">إذن النتيجة \(q\) صحيحة دائمًا ⟶ الحجّة <span class="answer">صحيحة (valid)</span>. هذه قاعدة «وضع المقدّم».</div>
+        <div class="step">Assume both premises are true: \(p\to q=T\) and \(p=T\).</div>
+        <div class="step">From the conditional's truth table, if \(p=T\) and \(p\to q=T\) then necessarily \(q=T\).</div>
+        <div class="step">So the conclusion \(q\) is always true ⟶ the argument is <span class="answer">valid</span>. This is the rule of <i>modus ponens</i>.</div>
       </div>
     </div>
 
@@ -1152,18 +1158,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Power set &amp; cardinality</div>
       <div class="title">List \(\mathcal P(\{1,2,3\})\) and give its size</div>
       <div class="steps">
-        <div class="step">عدد العناصر \(|A|=3\)، إذن عدد المجموعات الجزئية \(=2^{3}=8\).</div>
-        <div class="step">نسردها: \(\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\).</div>
-        <div class="step">إذن <span class="answer">\(|\mathcal P(A)|=8\)</span>.</div>
+        <div class="step">The number of elements \(|A|=3\), so the number of subsets \(=2^{3}=8\).</div>
+        <div class="step">List them: \(\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\).</div>
+        <div class="step">Therefore <span class="answer">\(|\mathcal P(A)|=8\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Cartesian product size</div>
       <div class="title">If \(|A|=4\) and \(|B|=5\), what is \(|A\times B|\)?</div>
       <div class="steps">
-        <div class="step">كل عنصر من \(A\) يقترن بكل عنصر من \(B\).</div>
-        <div class="step">العدد = \(|A|\times|B| = 4\times5\).</div>
-        <div class="step">إذن <span class="answer">\(|A\times B|=20\)</span> زوجًا مرتبًا.</div>
+        <div class="step">Each element of \(A\) is paired with each element of \(B\).</div>
+        <div class="step">Count \(= |A|\times|B| = 4\times5\).</div>
+        <div class="step">So <span class="answer">\(|A\times B|=20\)</span> ordered pairs.</div>
       </div>
     </div>
 
@@ -1244,7 +1250,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\(|F|=18,\ |S|=15,\ |F\cap S|=7\).</div>
         <div class="step">\(|F\cup S|=18+15-7\).</div>
-        <div class="step">إذن <span class="answer">\(|F\cup S|=26\)</span> طالبًا يدرسون لغة واحدة على الأقل.</div>
+        <div class="step">So <span class="answer">\(|F\cup S|=26\)</span> students study at least one language.</div>
       </div>
     </div>
     <div class="box extra">
@@ -1253,7 +1259,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\(A\cup B=\{1,2,3,4,5\}\Rightarrow \overline{A\cup B}=\{6,7,8\}\).</div>
         <div class="step">\(\overline A=\{4,5,6,7,8\}\), \(\overline B=\{1,2,6,7,8\}\).</div>
-        <div class="step">\(\overline A\cap\overline B=\{6,7,8\}\). الطرفان متساويان ⟶ <span class="answer">القانون يتحقق</span>.</div>
+        <div class="step">\(\overline A\cap\overline B=\{6,7,8\}\). Both sides are equal ⟶ <span class="answer">the law holds</span>.</div>
       </div>
     </div>
 
@@ -1326,9 +1332,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Classify a function</div>
       <div class="title">Is \(f:\mathbb R\to\mathbb R,\ f(x)=2x+1\) injective / surjective / bijective?</div>
       <div class="steps">
-        <div class="step">التباين: لو \(2x_1+1=2x_2+1\) فإن \(x_1=x_2\) ⟶ <span class="answer">متباينة</span>.</div>
-        <div class="step">الشمول: لأي \(y\) نحل \(y=2x+1\Rightarrow x=\frac{y-1}{2}\in\mathbb R\) ⟶ <span class="answer">شاملة</span>.</div>
-        <div class="step">إذن هي <span class="answer">تقابل</span>، وعكسها \(f^{-1}(x)=\frac{x-1}{2}\).</div>
+        <div class="step">Injectivity: if \(2x_1+1=2x_2+1\) then \(x_1=x_2\) ⟶ <span class="answer">injective</span>.</div>
+        <div class="step">Surjectivity: for any \(y\) solve \(y=2x+1\Rightarrow x=\frac{y-1}{2}\in\mathbb R\) ⟶ <span class="answer">surjective</span>.</div>
+        <div class="step">Hence it is a <span class="answer">bijection</span>, with inverse \(f^{-1}(x)=\frac{x-1}{2}\).</div>
       </div>
     </div>
     <div class="box extra">
@@ -1337,7 +1343,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\((f\circ g)(2)=f(g(2))=f(5)=25\).</div>
         <div class="step">\((g\circ f)(2)=g(f(2))=g(4)=7\).</div>
-        <div class="step">مختلفان ⟶ يؤكد أن التركيب <span class="answer">غير تبادلي</span>.</div>
+        <div class="step">They differ ⟶ confirming that composition is <span class="answer">not commutative</span>.</div>
       </div>
     </div>
 
@@ -1396,18 +1402,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Identify the pattern</div>
       <div class="title">Find a formula for \(2,5,8,11,14,\dots\)</div>
       <div class="steps">
-        <div class="step">الفرق ثابت = ٣ ⟶ متتالية حسابية، \(a=2,\ d=3\).</div>
-        <div class="step">الصيغة العامة \(a_n=a+(n-1)d=2+3(n-1)\) (بدءًا من \(n=1\)).</div>
-        <div class="step">إذن <span class="answer">\(a_n=3n-1\)</span>.</div>
+        <div class="step">The common difference is 3 ⟶ arithmetic sequence, \(a=2,\ d=3\).</div>
+        <div class="step">General formula \(a_n=a+(n-1)d=2+3(n-1)\) (starting from \(n=1\)).</div>
+        <div class="step">Therefore <span class="answer">\(a_n=3n-1\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Solve a recurrence</div>
       <div class="title">\(a_n=2a_{n-1},\ a_0=3\). Find a closed formula</div>
       <div class="steps">
-        <div class="step">بالتعويض الأمامي: \(a_1=2\cdot3,\ a_2=2^2\cdot3,\ a_3=2^3\cdot3\).</div>
-        <div class="step">النمط: \(a_n=2^{n}\cdot3\).</div>
-        <div class="step">إذن <span class="answer">\(a_n=3\cdot2^{n}\)</span> (متتالية هندسية \(a=3,r=2\)).</div>
+        <div class="step">By forward substitution: \(a_1=2\cdot3,\ a_2=2^2\cdot3,\ a_3=2^3\cdot3\).</div>
+        <div class="step">Pattern: \(a_n=2^{n}\cdot3\).</div>
+        <div class="step">So <span class="answer">\(a_n=3\cdot2^{n}\)</span> (geometric sequence \(a=3,r=2\)).</div>
       </div>
     </div>
 
@@ -1465,18 +1471,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Matrix product</div>
       <div class="title">\(A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\ B=\begin{bmatrix}0&1\\1&0\end{bmatrix}\). Find \(AB\)</div>
       <div class="steps">
-        <div class="step">العنصر (1,1): \(1\cdot0+2\cdot1=2\); (1,2): \(1\cdot1+2\cdot0=1\).</div>
-        <div class="step">العنصر (2,1): \(3\cdot0+4\cdot1=4\); (2,2): \(3\cdot1+4\cdot0=3\).</div>
-        <div class="step">إذن <span class="answer">\(AB=\begin{bmatrix}2&1\\4&3\end{bmatrix}\)</span>.</div>
+        <div class="step">Entry (1,1): \(1\cdot0+2\cdot1=2\); (1,2): \(1\cdot1+2\cdot0=1\).</div>
+        <div class="step">Entry (2,1): \(3\cdot0+4\cdot1=4\); (2,2): \(3\cdot1+4\cdot0=3\).</div>
+        <div class="step">Therefore <span class="answer">\(AB=\begin{bmatrix}2&1\\4&3\end{bmatrix}\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Join, Meet &amp; Boolean product</div>
       <div class="title">\(A=\begin{bmatrix}1&0\\0&1\end{bmatrix},\ B=\begin{bmatrix}1&1\\0&0\end{bmatrix}\)</div>
       <div class="steps">
-        <div class="step"><b>Join</b> \(A\vee B\): نطبّق OR على كل خلية ⟶ \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\).</div>
-        <div class="step"><b>Meet</b> \(A\wedge B\): نطبّق AND على كل خلية ⟶ \(\begin{bmatrix}1&0\\0&0\end{bmatrix}\).</div>
-        <div class="step"><b>Boolean product</b> \(A\odot B\): \(c_{11}=(1\wedge1)\vee(0\wedge0)=1\)، \(c_{12}=(1\wedge1)\vee(0\wedge0)=1\)، \(c_{21}=(0\wedge1)\vee(1\wedge0)=0\)، \(c_{22}=(0\wedge1)\vee(1\wedge0)=0\) ⟶ <span class="answer">\(\begin{bmatrix}1&1\\0&0\end{bmatrix}\)</span>.</div>
+        <div class="step"><b>Join</b> \(A\vee B\): apply OR to each cell ⟶ \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\).</div>
+        <div class="step"><b>Meet</b> \(A\wedge B\): apply AND to each cell ⟶ \(\begin{bmatrix}1&0\\0&0\end{bmatrix}\).</div>
+        <div class="step"><b>Boolean product</b> \(A\odot B\): \(c_{11}=(1\wedge1)\vee(0\wedge0)=1\), \(c_{12}=(1\wedge1)\vee(0\wedge0)=1\), \(c_{21}=(0\wedge1)\vee(1\wedge0)=0\), \(c_{22}=(0\wedge1)\vee(1\wedge0)=0\) ⟶ <span class="answer">\(\begin{bmatrix}1&1\\0&0\end{bmatrix}\)</span>.</div>
       </div>
     </div>
 
@@ -1519,19 +1525,19 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Trace the max algorithm</div>
       <div class="title">Run on the sequence \(4, 9, 2, 9, 7\)</div>
       <div class="steps">
-        <div class="step">max = 4 (أول عنصر).</div>
-        <div class="step">قارن 9 &gt; 4 ⟶ max = 9.</div>
-        <div class="step">قارن 2 &gt; 9؟ لا. ثم 9 &gt; 9؟ لا. ثم 7 &gt; 9؟ لا.</div>
-        <div class="step">النتيجة النهائية: <span class="answer">max = 9</span>.</div>
+        <div class="step">max = 4 (first element).</div>
+        <div class="step">Compare 9 &gt; 4 ⟶ max = 9.</div>
+        <div class="step">Compare 2 &gt; 9? No. Then 9 &gt; 9? No. Then 7 &gt; 9? No.</div>
+        <div class="step">Final result: <span class="answer">max = 9</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Design a tiny algorithm</div>
       <div class="title">Algorithm to compute the sum of a list of \(n\) integers</div>
       <div class="steps">
-        <div class="step">اجعل المجموع \(s=0\).</div>
-        <div class="step">لكل عنصر في القائمة، أضِفه إلى \(s\): \(s=s+a_i\).</div>
-        <div class="step">عند انتهاء القائمة، أعِد \(s\). عدد عمليات الجمع = <span class="answer">\(n\)</span>.</div>
+        <div class="step">Initialize the sum \(s=0\).</div>
+        <div class="step">For each element in the list, add it to \(s\): \(s=s+a_i\).</div>
+        <div class="step">When the list ends, return \(s\). Number of additions = <span class="answer">\(n\)</span>.</div>
       </div>
     </div>
 
@@ -1625,18 +1631,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Big-O proof</div>
       <div class="title">Show \(f(x)=3x+5\) is \(O(x)\)</div>
       <div class="steps">
-        <div class="step">عند \(x>5\): \(5&lt;x\)، إذن \(3x+5<3x+x=4x\).</div>
-        <div class="step">إذن \(|3x+5|\le 4|x|\) عندما \(x>5\).</div>
-        <div class="step">نأخذ الشاهدين <span class="answer">\(C=4,\ k=5\)</span>. إذن \(f(x)=O(x)\). ∎</div>
+        <div class="step">When \(x>5\): \(5&lt;x\), so \(3x+5&lt;3x+x=4x\).</div>
+        <div class="step">So \(|3x+5|\le 4|x|\) when \(x>5\).</div>
+        <div class="step">Take the witnesses <span class="answer">\(C=4,\ k=5\)</span>. Hence \(f(x)=O(x)\). ∎</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Determine the tight order</div>
       <div class="title">Give the \(\Theta\) order of \(f(n)=4n^{2}+100n+9\)</div>
       <div class="steps">
-        <div class="step">الحد المهيمن هو ذو أعلى أس: \(4n^2\).</div>
-        <div class="step">حسب مبرهنة كثيرات الحدود، الرتبة هي \(x^n\) للأس الأعلى \(n=2\).</div>
-        <div class="step">إذن <span class="answer">\(f(n)=\Theta(n^{2})\)</span>.</div>
+        <div class="step">The dominant term has the highest power: \(4n^2\).</div>
+        <div class="step">By the polynomial theorem, the order is \(x^n\) for the highest power \(n=2\).</div>
+        <div class="step">Therefore <span class="answer">\(f(n)=\Theta(n^{2})\)</span>.</div>
       </div>
     </div>
 
@@ -1688,18 +1694,18 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice · Count comparisons</div>
       <div class="title">Linear search for \(x=7\) in \([3,1,7,9,2]\) — how many comparisons (worst-style count to find it)?</div>
       <div class="steps">
-        <div class="step">قارن مع 3 (لا)، مع 1 (لا)، مع 7 (نعم!).</div>
-        <div class="step">عدد المقارنات حتى الإيجاد = 3.</div>
-        <div class="step">في الحالة الأسوأ (لو لم يوجد) ستكون <span class="answer">\(k=5\)</span> مقارنات.</div>
+        <div class="step">Compare with 3 (no), with 1 (no), with 7 (yes!).</div>
+        <div class="step">Number of comparisons until found = 3.</div>
+        <div class="step">In the worst case (if not found) it would be <span class="answer">\(k=5\)</span> comparisons.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Average-case formula</div>
       <div class="title">For a list of \(k=9\) elements, what is the average number of comparisons in LSA?</div>
       <div class="steps">
-        <div class="step">نستخدم \(C(k)=\dfrac{k+1}{2}\).</div>
+        <div class="step">Use \(C(k)=\dfrac{k+1}{2}\).</div>
         <div class="step">\(C(9)=\dfrac{9+1}{2}=\dfrac{10}{2}\).</div>
-        <div class="step">إذن المتوسط = <span class="answer">5 مقارنات</span>.</div>
+        <div class="step">So the average = <span class="answer">5 comparisons</span>.</div>
       </div>
     </div>
 
@@ -1738,25 +1744,25 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Does \(3\mid 7\)? Does \(3\mid 12\)?</div>
       <div class="steps">
-        <div class="step">\(3\mid 7\): هل \(7/3\) عدد صحيح؟ لا \(\Rightarrow\) <span class="answer">\(3\nmid 7\)</span>.</div>
-        <div class="step">\(3\mid 12\): \(12/3=4\) عدد صحيح، أو \(12=3\cdot4\) \(\Rightarrow\) <span class="answer">\(3\mid 12\)</span>.</div>
+        <div class="step">\(3\mid 7\): is \(7/3\) an integer? No \(\Rightarrow\) <span class="answer">\(3\nmid 7\)</span>.</div>
+        <div class="step">\(3\mid 12\): \(12/3=4\) is an integer, or \(12=3\cdot4\) \(\Rightarrow\) <span class="answer">\(3\mid 12\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Does \(5\mid 60\)? Does \(7\mid 23\)?</div>
       <div class="steps">
-        <div class="step">\(60/5=12\) صحيح، و\(60=5\cdot 12\) \(\Rightarrow\) <span class="answer">\(5\mid 60\)</span>.</div>
-        <div class="step">\(23/7\) ليس صحيحًا (\(7\cdot3=21,\;7\cdot4=28\)) \(\Rightarrow\) <span class="answer">\(7\nmid 23\)</span>.</div>
+        <div class="step">\(60/5=12\) is an integer, and \(60=5\cdot 12\) \(\Rightarrow\) <span class="answer">\(5\mid 60\)</span>.</div>
+        <div class="step">\(23/7\) is not an integer (\(7\cdot3=21,\;7\cdot4=28\)) \(\Rightarrow\) <span class="answer">\(7\nmid 23\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">How many positive divisors does \(12\) have, and what are they?</div>
       <div class="steps">
-        <div class="step">نجرّب كل عدد \(\le 12\): \(1,2,3,4,6,12\) كلها تقسم \(12\).</div>
-        <div class="step">\(5,7,8,9,10,11\) لا تقسمه.</div>
-        <div class="step">إذن عدد القواسم الموجبة = <span class="answer">6</span> وهي \(\{1,2,3,4,6,12\}\).</div>
+        <div class="step">Test every number \(\le 12\): \(1,2,3,4,6,12\) all divide \(12\).</div>
+        <div class="step">\(5,7,8,9,10,11\) do not divide it.</div>
+        <div class="step">So the number of positive divisors = <span class="answer">6</span>, namely \(\{1,2,3,4,6,12\}\).</div>
       </div>
     </div>
 
@@ -1780,16 +1786,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Given \(4\mid 8\) and \(4\mid 20\), show \(4\mid 28\) and \(4\mid(3\cdot8+2\cdot20)\).</div>
       <div class="steps">
-        <div class="step">بالخاصية (1): \(4\mid(8+20)=28\). تحقّق: \(28=4\cdot7\) \(\Rightarrow\) <span class="answer">صحيح</span>.</div>
-        <div class="step">بالنتيجة: \(3\cdot8+2\cdot20=24+40=64\)، و\(64=4\cdot16\) \(\Rightarrow\) <span class="answer">\(4\mid 64\)</span>.</div>
+        <div class="step">By property (1): \(4\mid(8+20)=28\). Check: \(28=4\cdot7\) \(\Rightarrow\) <span class="answer">true</span>.</div>
+        <div class="step">By the corollary: \(3\cdot8+2\cdot20=24+40=64\), and \(64=4\cdot16\) \(\Rightarrow\) <span class="answer">\(4\mid 64\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Use transitivity: if \(3\mid 6\) and \(6\mid 42\), what can you conclude?</div>
       <div class="steps">
-        <div class="step">بالخاصية (3) (التعدّي): \(3\mid 6\) و\(6\mid 42\) \(\Rightarrow\) \(3\mid 42\).</div>
-        <div class="step">تحقّق: \(42=3\cdot14\) \(\Rightarrow\) <span class="answer">صحيح</span>.</div>
+        <div class="step">By property (3) (transitivity): \(3\mid 6\) and \(6\mid 42\) \(\Rightarrow\) \(3\mid 42\).</div>
+        <div class="step">Check: \(42=3\cdot14\) \(\Rightarrow\) <span class="answer">true</span>.</div>
       </div>
     </div>
 
@@ -1810,26 +1816,26 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \(q\) and \(r\) when \(101\) is divided by \(11\).</div>
       <div class="steps">
-        <div class="step">\(11\cdot 9 = 99 \le 101\)، و\(11\cdot 10=110>101\) \(\Rightarrow\) \(q=9\).</div>
-        <div class="step">\(r=101-99=2\)، وهو يحقّق \(0\le 2<11\).</div>
-        <div class="step">إذن \(101=11\cdot 9+2\)، أي <span class="answer">\(q=9,\ r=2\)</span> (\(101\ \text{div}\ 11=9,\ 101\ \text{mod}\ 11=2\)).</div>
+        <div class="step">\(11\cdot 9 = 99 \le 101\), and \(11\cdot 10=110>101\) \(\Rightarrow\) \(q=9\).</div>
+        <div class="step">\(r=101-99=2\), which satisfies \(0\le 2&lt;11\).</div>
+        <div class="step">So \(101=11\cdot 9+2\), i.e. <span class="answer">\(q=9,\ r=2\)</span> (\(101\ \text{div}\ 11=9,\ 101\ \text{mod}\ 11=2\)).</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides (negative dividend)</div>
       <div class="title">Find \(q\) and \(r\) when \(-11\) is divided by \(3\).</div>
       <div class="steps">
-        <div class="step">نحتاج \(0\le r<3\). جرّب \(q=-4\): \(3\cdot(-4)=-12\).</div>
-        <div class="step">\(r=-11-(-12)=1\)، ويحقّق \(0\le 1<3\). (لاحظ \(q=-3\) يعطي \(r=-2\) وهو غير مقبول.)</div>
-        <div class="step">إذن \(-11=3\cdot(-4)+1\)، أي <span class="answer">\(q=-4,\ r=1\)</span>.</div>
+        <div class="step">We need \(0\le r&lt;3\). Try \(q=-4\): \(3\cdot(-4)=-12\).</div>
+        <div class="step">\(r=-11-(-12)=1\), which satisfies \(0\le 1&lt;3\). (Note \(q=-3\) gives \(r=-2\), which is not allowed.)</div>
+        <div class="step">So \(-11=3\cdot(-4)+1\), i.e. <span class="answer">\(q=-4,\ r=1\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Find \(q\) and \(r\) when \(73\) is divided by \(8\).</div>
       <div class="steps">
-        <div class="step">\(8\cdot 9=72\le 73\)، \(8\cdot10=80>73\) \(\Rightarrow\) \(q=9\).</div>
-        <div class="step">\(r=73-72=1\)، \(0\le1<8\).</div>
+        <div class="step">\(8\cdot 9=72\le 73\), \(8\cdot10=80>73\) \(\Rightarrow\) \(q=9\).</div>
+        <div class="step">\(r=73-72=1\), \(0\le1&lt;8\).</div>
         <div class="step"><span class="answer">\(73=8\cdot9+1,\ q=9,\ r=1\)</span>.</div>
       </div>
     </div>
@@ -1837,8 +1843,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice (negative)</div>
       <div class="title">Find \(q\) and \(r\) when \(-29\) is divided by \(7\).</div>
       <div class="steps">
-        <div class="step">نريد \(0\le r<7\). جرّب \(q=-5\): \(7\cdot(-5)=-35\).</div>
-        <div class="step">\(r=-29-(-35)=6\)، \(0\le6<7\). \(\checkmark\)</div>
+        <div class="step">We want \(0\le r&lt;7\). Try \(q=-5\): \(7\cdot(-5)=-35\).</div>
+        <div class="step">\(r=-29-(-35)=6\), \(0\le6&lt;7\). \(\checkmark\)</div>
         <div class="step"><span class="answer">\(-29=7\cdot(-5)+6,\ q=-5,\ r=6\)</span>.</div>
       </div>
     </div>
@@ -1859,24 +1865,24 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Is \(17\equiv 5\pmod 6\)? Is \(24\equiv 14\pmod 6\)?</div>
       <div class="steps">
-        <div class="step">\(17-5=12\)، و\(6\mid 12\) \(\Rightarrow\) <span class="answer">\(17\equiv 5\pmod 6\)</span>.</div>
-        <div class="step">\(24-14=10\)، و\(6\nmid 10\) \(\Rightarrow\) <span class="answer">\(24\not\equiv 14\pmod 6\)</span>.</div>
+        <div class="step">\(17-5=12\), and \(6\mid 12\) \(\Rightarrow\) <span class="answer">\(17\equiv 5\pmod 6\)</span>.</div>
+        <div class="step">\(24-14=10\), and \(6\nmid 10\) \(\Rightarrow\) <span class="answer">\(24\not\equiv 14\pmod 6\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Is \(38\equiv 14\pmod 8\)?</div>
       <div class="steps">
-        <div class="step">\(38-14=24\)، و\(8\mid 24\) (لأن \(24=8\cdot3\)).</div>
-        <div class="step">إذن <span class="answer">\(38\equiv 14\pmod 8\)</span>. (تحقّق: كلاهما باقيه \(6\) عند القسمة على \(8\).)</div>
+        <div class="step">\(38-14=24\), and \(8\mid 24\) (because \(24=8\cdot3\)).</div>
+        <div class="step">So <span class="answer">\(38\equiv 14\pmod 8\)</span>. (Check: both leave remainder \(6\) when divided by \(8\).)</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Is \(45\equiv 12\pmod 7\)?</div>
       <div class="steps">
-        <div class="step">\(45-12=33\)، و\(7\nmid 33\) (لأن \(7\cdot4=28,\ 7\cdot5=35\)).</div>
-        <div class="step">إذن <span class="answer">\(45\not\equiv 12\pmod 7\)</span>. (الباقيان: \(45\bmod7=3\)، \(12\bmod7=5\) مختلفان.)</div>
+        <div class="step">\(45-12=33\), and \(7\nmid 33\) (because \(7\cdot4=28,\ 7\cdot5=35\)).</div>
+        <div class="step">So <span class="answer">\(45\not\equiv 12\pmod 7\)</span>. (Remainders: \(45\bmod7=3\), \(12\bmod7=5\) differ.)</div>
       </div>
     </div>
 
@@ -1897,8 +1903,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Is \(15\equiv 3\pmod{12}\)?</div>
       <div class="steps">
-        <div class="step">\(15\bmod 12=3\) و\(3\bmod 12=3\)، الباقيان متساويان.</div>
-        <div class="step">إذن <span class="answer">\(15\equiv 3\pmod{12}\)</span> (أو لأن \(12\mid(15-3)=12\)).</div>
+        <div class="step">\(15\bmod 12=3\) and \(3\bmod 12=3\); the remainders are equal.</div>
+        <div class="step">So <span class="answer">\(15\equiv 3\pmod{12}\)</span> (or because \(12\mid(15-3)=12\)).</div>
       </div>
     </div>
 
@@ -1914,8 +1920,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Since \(7\equiv 2\pmod 5\) and \(11\equiv 1\pmod 5\), find sums/products.</div>
       <div class="steps">
-        <div class="step">جمع: \(7+11=18\) و\(2+1=3\) \(\Rightarrow\) <span class="answer">\(18\equiv 3\pmod 5\)</span>.</div>
-        <div class="step">ضرب: \(7\cdot11=77\) و\(2\cdot1=2\) \(\Rightarrow\) <span class="answer">\(77\equiv 2\pmod 5\)</span>.</div>
+        <div class="step">Sum: \(7+11=18\) and \(2+1=3\) \(\Rightarrow\) <span class="answer">\(18\equiv 3\pmod 5\)</span>.</div>
+        <div class="step">Product: \(7\cdot11=77\) and \(2\cdot1=2\) \(\Rightarrow\) <span class="answer">\(77\equiv 2\pmod 5\)</span>.</div>
       </div>
     </div>
     <div class="box note">
@@ -1929,8 +1935,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Given \(9\equiv 4\pmod 5\) and \(8\equiv 3\pmod 5\), find the sum and product mod 5.</div>
       <div class="steps">
-        <div class="step">جمع: \(9+8=17\)، \(4+3=7\) \(\Rightarrow\) \(17\equiv 7\equiv 2\pmod5\) \(\Rightarrow\) <span class="answer">\(17\equiv 2\pmod 5\)</span>.</div>
-        <div class="step">ضرب: \(9\cdot8=72\)، \(4\cdot3=12\) \(\Rightarrow\) \(72\equiv 12\equiv 2\pmod5\) \(\Rightarrow\) <span class="answer">\(72\equiv 2\pmod 5\)</span>.</div>
+        <div class="step">Sum: \(9+8=17\), \(4+3=7\) \(\Rightarrow\) \(17\equiv 7\equiv 2\pmod5\) \(\Rightarrow\) <span class="answer">\(17\equiv 2\pmod 5\)</span>.</div>
+        <div class="step">Product: \(9\cdot8=72\), \(4\cdot3=12\) \(\Rightarrow\) \(72\equiv 12\equiv 2\pmod5\) \(\Rightarrow\) <span class="answer">\(72\equiv 2\pmod 5\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -1938,7 +1944,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Compute \(13^2 \bmod 7\) using congruences.</div>
       <div class="steps">
         <div class="step">\(13\equiv 6\equiv -1\pmod 7\).</div>
-        <div class="step">إذن \(13^2\equiv(-1)^2=1\pmod 7\) \(\Rightarrow\) <span class="answer">\(13^2\bmod 7=1\)</span>. (تحقّق: \(169=7\cdot24+1\).)</div>
+        <div class="step">So \(13^2\equiv(-1)^2=1\pmod 7\) \(\Rightarrow\) <span class="answer">\(13^2\bmod 7=1\)</span>. (Check: \(169=7\cdot24+1\).)</div>
       </div>
     </div>
 
@@ -1955,19 +1961,19 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \((-133+261)\bmod 23\) by reducing first.</div>
       <div class="steps">
-        <div class="step">\(-133\bmod 23\): \(23\cdot(-6)=-138\)، \(-133-(-138)=5\) \(\Rightarrow\) \(-133\equiv 5\).</div>
-        <div class="step">\(261\bmod 23\): \(23\cdot 11=253\)، \(261-253=8\) \(\Rightarrow\) \(261\equiv 8\).</div>
-        <div class="step">\((5+8)\bmod 23=13\). إذن <span class="answer">\((-133+261)\bmod 23=13\)</span>.</div>
+        <div class="step">\(-133\bmod 23\): \(23\cdot(-6)=-138\), \(-133-(-138)=5\) \(\Rightarrow\) \(-133\equiv 5\).</div>
+        <div class="step">\(261\bmod 23\): \(23\cdot 11=253\), \(261-253=8\) \(\Rightarrow\) \(261\equiv 8\).</div>
+        <div class="step">\((5+8)\bmod 23=13\). So <span class="answer">\((-133+261)\bmod 23=13\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides</div>
       <div class="title">Find \((457\cdot 182)\bmod 23\).</div>
       <div class="steps">
-        <div class="step">\(457\bmod 23\): \(23\cdot19=437\)، \(457-437=20\) \(\Rightarrow\) \(457\equiv 20\).</div>
-        <div class="step">\(182\bmod 23\): \(23\cdot7=161\)، \(182-161=21\) \(\Rightarrow\) \(182\equiv 21\).</div>
-        <div class="step">\((20\cdot 21)\bmod 23=420\bmod 23\): \(23\cdot18=414\)، \(420-414=6\).</div>
-        <div class="step">إذن <span class="answer">\((457\cdot182)\bmod 23=6\)</span>.</div>
+        <div class="step">\(457\bmod 23\): \(23\cdot19=437\), \(457-437=20\) \(\Rightarrow\) \(457\equiv 20\).</div>
+        <div class="step">\(182\bmod 23\): \(23\cdot7=161\), \(182-161=21\) \(\Rightarrow\) \(182\equiv 21\).</div>
+        <div class="step">\((20\cdot 21)\bmod 23=420\bmod 23\): \(23\cdot18=414\), \(420-414=6\).</div>
+        <div class="step">So <span class="answer">\((457\cdot182)\bmod 23=6\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -1982,8 +1988,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Find \((53\cdot 49)\bmod 9\).</div>
       <div class="steps">
-        <div class="step">\(53\bmod9=8\) (لأن \(9\cdot5=45\))، \(49\bmod9=4\) (لأن \(9\cdot5=45\)).</div>
-        <div class="step">\((8\cdot4)\bmod9=32\bmod9=5\) (لأن \(9\cdot3=27\)) \(\Rightarrow\) <span class="answer">\(5\)</span>.</div>
+        <div class="step">\(53\bmod9=8\) (because \(9\cdot5=45\)), \(49\bmod9=4\) (because \(9\cdot5=45\)).</div>
+        <div class="step">\((8\cdot4)\bmod9=32\bmod9=5\) (because \(9\cdot3=27\)) \(\Rightarrow\) <span class="answer">\(5\)</span>.</div>
       </div>
     </div>
 
@@ -1998,7 +2004,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Compute \(7+_{11}9\) and \(7\cdot_{11}9\).</div>
       <div class="steps">
         <div class="step">\(7+_{11}9=(7+9)\bmod 11=16\bmod 11=\) <span class="answer">5</span>.</div>
-        <div class="step">\(7\cdot_{11}9=(7\cdot9)\bmod 11=63\bmod 11=\) <span class="answer">8</span> (لأن \(11\cdot5=55,\ 63-55=8\)).</div>
+        <div class="step">\(7\cdot_{11}9=(7\cdot9)\bmod 11=63\bmod 11=\) <span class="answer">8</span> (because \(11\cdot5=55,\ 63-55=8\)).</div>
       </div>
     </div>
     <div class="box note">
@@ -2016,15 +2022,15 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">In \(\mathbb Z_{11}\), compute \(8+_{11}6\) and the additive inverse of \(8\).</div>
       <div class="steps">
         <div class="step">\(8+_{11}6=(14)\bmod 11=\) <span class="answer">3</span>.</div>
-        <div class="step">المعكوس الجمعي للـ \(8\) هو \(11-8=\) <span class="answer">3</span> (تحقّق: \(8+_{11}3=11\bmod11=0\)).</div>
+        <div class="step">The additive inverse of \(8\) is \(11-8=\) <span class="answer">3</span> (check: \(8+_{11}3=11\bmod11=0\)).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">In \(\mathbb Z_9\), compute \(5\cdot_9 7\).</div>
       <div class="steps">
-        <div class="step">\(5\cdot7=35\)، و\(35\bmod9=8\) (لأن \(9\cdot3=27,\ 35-27=8\)).</div>
-        <div class="step">إذن \(5\cdot_9 7=\) <span class="answer">8</span>.</div>
+        <div class="step">\(5\cdot7=35\), and \(35\bmod9=8\) (because \(9\cdot3=27,\ 35-27=8\)).</div>
+        <div class="step">So \(5\cdot_9 7=\) <span class="answer">8</span>.</div>
       </div>
     </div>
 
@@ -2042,24 +2048,24 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Is \(7\) prime? Is \(9\) prime?</div>
       <div class="steps">
-        <div class="step">\(7\): قواسمه الموجبة \(1,7\) فقط \(\Rightarrow\) <span class="answer">أوّلي</span>.</div>
-        <div class="step">\(9\): \(3\mid 9\) (قاسم غير \(1\) و\(9\)) \(\Rightarrow\) <span class="answer">مركّب</span>.</div>
+        <div class="step">\(7\): its only positive divisors are \(1,7\) \(\Rightarrow\) <span class="answer">prime</span>.</div>
+        <div class="step">\(9\): \(3\mid 9\) (a divisor other than \(1\) and \(9\)) \(\Rightarrow\) <span class="answer">composite</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Classify \(13\) and \(21\).</div>
       <div class="steps">
-        <div class="step">\(13\): لا يقبل القسمة على \(2,3\) (و\(\sqrt{13}<4\)) \(\Rightarrow\) <span class="answer">أوّلي</span>.</div>
-        <div class="step">\(21=3\cdot7\) \(\Rightarrow\) <span class="answer">مركّب</span>.</div>
+        <div class="step">\(13\): not divisible by \(2,3\) (and \(\sqrt{13}&lt;4\)) \(\Rightarrow\) <span class="answer">prime</span>.</div>
+        <div class="step">\(21=3\cdot7\) \(\Rightarrow\) <span class="answer">composite</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Is \(51\) prime?</div>
       <div class="steps">
-        <div class="step">جرّب القسمة: \(51=3\cdot17\).</div>
-        <div class="step">وجدنا قاسمًا غير \(1\) و\(51\) \(\Rightarrow\) <span class="answer">مركّب</span> (ليس أوّليًا).</div>
+        <div class="step">Try dividing: \(51=3\cdot17\).</div>
+        <div class="step">We found a divisor other than \(1\) and \(51\) \(\Rightarrow\) <span class="answer">composite</span> (not prime).</div>
       </div>
     </div>
 
@@ -2074,7 +2080,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — prime factorizations</div>
       <div class="steps">
         <div class="step">\(100=2\cdot2\cdot5\cdot5=\) <span class="answer">\(2^2\cdot5^2\)</span>.</div>
-        <div class="step">\(641\) أوّلي \(\Rightarrow\) <span class="answer">\(641\)</span>.</div>
+        <div class="step">\(641\) is prime \(\Rightarrow\) <span class="answer">\(641\)</span>.</div>
         <div class="step">\(999=3\cdot333=3\cdot3\cdot111=3\cdot3\cdot3\cdot37=\) <span class="answer">\(3^3\cdot 37\)</span>.</div>
         <div class="step">\(1024=2^{10}\) \(\Rightarrow\) <span class="answer">\(2^{10}\)</span>.</div>
       </div>
@@ -2085,7 +2091,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\(360=2\cdot180=2\cdot2\cdot90=2\cdot2\cdot2\cdot45=2^3\cdot45\).</div>
         <div class="step">\(45=3\cdot15=3\cdot3\cdot5=3^2\cdot5\).</div>
-        <div class="step">إذن \(360=\) <span class="answer">\(2^3\cdot3^2\cdot5\)</span>.</div>
+        <div class="step">So \(360=\) <span class="answer">\(2^3\cdot3^2\cdot5\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2105,9 +2111,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \(\gcd(24,36)\) and \(\gcd(17,22)\).</div>
       <div class="steps">
-        <div class="step">قواسم \(24\): \(1,2,3,4,6,8,12,24\)؛ قواسم \(36\): \(1,2,3,4,6,9,12,18,36\).</div>
-        <div class="step">أكبر قاسم مشترك = \(12\) \(\Rightarrow\) <span class="answer">\(\gcd(24,36)=12\)</span>.</div>
-        <div class="step">\(17\) أوّلي ولا يقسم \(22\)؛ القاسم المشترك الوحيد \(1\) \(\Rightarrow\) <span class="answer">\(\gcd(17,22)=1\)</span>.</div>
+        <div class="step">Divisors of \(24\): \(1,2,3,4,6,8,12,24\); divisors of \(36\): \(1,2,3,4,6,9,12,18,36\).</div>
+        <div class="step">Greatest common divisor = \(12\) \(\Rightarrow\) <span class="answer">\(\gcd(24,36)=12\)</span>.</div>
+        <div class="step">\(17\) is prime and does not divide \(22\); the only common divisor is \(1\) \(\Rightarrow\) <span class="answer">\(\gcd(17,22)=1\)</span>.</div>
       </div>
     </div>
 
@@ -2119,24 +2125,24 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Are \(10,17,21\) pairwise relatively prime? Are \(10,19,24\)?</div>
       <div class="steps">
-        <div class="step">\(\gcd(10,17)=1,\ \gcd(10,21)=1,\ \gcd(17,21)=1\) \(\Rightarrow\) <span class="answer">\(10,17,21\) متباينة أوّليًا مثنى مثنى</span>.</div>
-        <div class="step">لكن \(\gcd(10,24)=2\neq1\) \(\Rightarrow\) <span class="answer">\(10,19,24\) ليست متباينة أوّليًا</span>.</div>
+        <div class="step">\(\gcd(10,17)=1,\ \gcd(10,21)=1,\ \gcd(17,21)=1\) \(\Rightarrow\) <span class="answer">\(10,17,21\) are pairwise relatively prime</span>.</div>
+        <div class="step">But \(\gcd(10,24)=2\neq1\) \(\Rightarrow\) <span class="answer">\(10,19,24\) are not pairwise relatively prime</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Are \(15\) and \(28\) relatively prime?</div>
       <div class="steps">
-        <div class="step">\(15=3\cdot5\)، \(28=2^2\cdot7\): لا عوامل أوّلية مشتركة.</div>
-        <div class="step">\(\gcd(15,28)=1\) \(\Rightarrow\) <span class="answer">نعم، متباينة أوّليًا</span>.</div>
+        <div class="step">\(15=3\cdot5\), \(28=2^2\cdot7\): no common prime factors.</div>
+        <div class="step">\(\gcd(15,28)=1\) \(\Rightarrow\) <span class="answer">yes, relatively prime</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Are \(9,16,25\) pairwise relatively prime?</div>
       <div class="steps">
-        <div class="step">\(9=3^2,\ 16=2^4,\ 25=5^2\): لا اشتراك في العوامل الأوّلية بين أي زوج.</div>
-        <div class="step">\(\gcd=1\) لكل زوج \(\Rightarrow\) <span class="answer">نعم، متباينة أوّليًا مثنى مثنى</span>.</div>
+        <div class="step">\(9=3^2,\ 16=2^4,\ 25=5^2\): no shared prime factors between any pair.</div>
+        <div class="step">\(\gcd=1\) for every pair \(\Rightarrow\) <span class="answer">yes, pairwise relatively prime</span>.</div>
       </div>
     </div>
 
@@ -2150,7 +2156,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \(\gcd(120,500)\) using prime factorizations.</div>
       <div class="steps">
-        <div class="step">\(120=2^3\cdot3\cdot5\)، \(500=2^2\cdot5^3\) (نكتب \(3^0\) و\(5^3\) لتوحيد الأعداد الأوّلية).</div>
+        <div class="step">\(120=2^3\cdot3\cdot5\), \(500=2^2\cdot5^3\) (write \(3^0\) and \(5^3\) to use the same set of primes).</div>
         <div class="step">\(\gcd=2^{\min(3,2)}\cdot3^{\min(1,0)}\cdot5^{\min(1,3)}=2^2\cdot3^0\cdot5^1\).</div>
         <div class="step">\(=4\cdot1\cdot5=\) <span class="answer">\(20\)</span>.</div>
       </div>
@@ -2159,7 +2165,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Find \(\gcd(360,84)\) using prime factorizations.</div>
       <div class="steps">
-        <div class="step">\(360=2^3\cdot3^2\cdot5\)، \(84=2^2\cdot3\cdot7\).</div>
+        <div class="step">\(360=2^3\cdot3^2\cdot5\), \(84=2^2\cdot3\cdot7\).</div>
         <div class="step">\(\gcd=2^{\min(3,2)}\cdot3^{\min(2,1)}\cdot5^{\min(1,0)}\cdot7^{\min(0,1)}=2^2\cdot3^1=\) <span class="answer">\(12\)</span>.</div>
       </div>
     </div>
@@ -2167,7 +2173,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Find \(\gcd(48,180)\).</div>
       <div class="steps">
-        <div class="step">\(48=2^4\cdot3\)، \(180=2^2\cdot3^2\cdot5\).</div>
+        <div class="step">\(48=2^4\cdot3\), \(180=2^2\cdot3^2\cdot5\).</div>
         <div class="step">\(\gcd=2^{\min(4,2)}\cdot3^{\min(1,2)}=2^2\cdot3=\) <span class="answer">\(12\)</span>.</div>
       </div>
     </div>
@@ -2181,7 +2187,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \(\operatorname{lcm}(2^3 3^5 7^2,\ 2^4 3^3)\).</div>
       <div class="steps">
-        <div class="step">نأخذ الأس الأكبر لكل عدد أوّلي: \(2^{\max(3,4)}\,3^{\max(5,3)}\,7^{\max(2,0)}\).</div>
+        <div class="step">Take the larger exponent for each prime: \(2^{\max(3,4)}\,3^{\max(5,3)}\,7^{\max(2,0)}\).</div>
         <div class="step">\(=\) <span class="answer">\(2^4\,3^5\,7^2\)</span>.</div>
       </div>
     </div>
@@ -2196,8 +2202,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Find \(\operatorname{lcm}(12,18)\) two ways.</div>
       <div class="steps">
-        <div class="step">عوامل: \(12=2^2\cdot3,\ 18=2\cdot3^2\) \(\Rightarrow\) \(\operatorname{lcm}=2^2\cdot3^2=36\).</div>
-        <div class="step">بالعلاقة: \(\gcd(12,18)=6\)، إذن \(\operatorname{lcm}=\dfrac{12\cdot18}{6}=\dfrac{216}{6}=\) <span class="answer">\(36\)</span>.</div>
+        <div class="step">Factor: \(12=2^2\cdot3,\ 18=2\cdot3^2\) \(\Rightarrow\) \(\operatorname{lcm}=2^2\cdot3^2=36\).</div>
+        <div class="step">By the relation: \(\gcd(12,18)=6\), so \(\operatorname{lcm}=\dfrac{12\cdot18}{6}=\dfrac{216}{6}=\) <span class="answer">\(36\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2205,7 +2211,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Find \(\operatorname{lcm}(15,20)\).</div>
       <div class="steps">
         <div class="step">\(15=3\cdot5,\ 20=2^2\cdot5\) \(\Rightarrow\) \(\operatorname{lcm}=2^2\cdot3\cdot5=60\).</div>
-        <div class="step">تحقّق: \(\gcd(15,20)=5\)، \(\dfrac{15\cdot20}{5}=\) <span class="answer">\(60\)</span>.</div>
+        <div class="step">Check: \(\gcd(15,20)=5\), \(\dfrac{15\cdot20}{5}=\) <span class="answer">\(60\)</span>.</div>
       </div>
     </div>
 
@@ -2226,10 +2232,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Find \(\gcd(91,287)\) by the Euclidean algorithm.</div>
       <div class="steps">
-        <div class="step">\(287=91\cdot3+14\) (الباقي \(14\)).</div>
-        <div class="step">\(91=14\cdot6+7\) (الباقي \(7\)).</div>
-        <div class="step">\(14=7\cdot2+0\) (الباقي \(0\) — توقّف).</div>
-        <div class="step">آخر باقٍ غير صفري = \(7\) \(\Rightarrow\) <span class="answer">\(\gcd(91,287)=7\)</span>.</div>
+        <div class="step">\(287=91\cdot3+14\) (remainder \(14\)).</div>
+        <div class="step">\(91=14\cdot6+7\) (remainder \(7\)).</div>
+        <div class="step">\(14=7\cdot2+0\) (remainder \(0\) — stop).</div>
+        <div class="step">Last nonzero remainder = \(7\) \(\Rightarrow\) <span class="answer">\(\gcd(91,287)=7\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2240,7 +2246,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="step">\(414=248\cdot1+166\).</div>
         <div class="step">\(248=166\cdot1+82\).</div>
         <div class="step">\(166=82\cdot2+2\).</div>
-        <div class="step">\(82=2\cdot41+0\) \(\Rightarrow\) آخر باقٍ غير صفري \(=2\) \(\Rightarrow\) <span class="answer">\(\gcd=2\)</span>.</div>
+        <div class="step">\(82=2\cdot41+0\) \(\Rightarrow\) last nonzero remainder \(=2\) \(\Rightarrow\) <span class="answer">\(\gcd=2\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2265,9 +2271,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="step">\(54=1\cdot36+18\).</div>
         <div class="step">\(36=2\cdot18+0\) \(\Rightarrow\) \(\gcd=18\).</div>
         <div class="step"><b>Back-substitute:</b> \(18=54-1\cdot36\).</div>
-        <div class="step">عوّض \(36=198-3\cdot54\): \(18=54-1\cdot(198-3\cdot54)=4\cdot54-1\cdot198\).</div>
-        <div class="step">عوّض \(54=252-1\cdot198\): \(18=4\cdot(252-1\cdot198)-1\cdot198=4\cdot252-5\cdot198\).</div>
-        <div class="step">إذن <span class="answer">\(18=4\cdot252-5\cdot198\)</span> (أي \(s=4,\ t=-5\)).</div>
+        <div class="step">Substitute \(36=198-3\cdot54\): \(18=54-1\cdot(198-3\cdot54)=4\cdot54-1\cdot198\).</div>
+        <div class="step">Substitute \(54=252-1\cdot198\): \(18=4\cdot(252-1\cdot198)-1\cdot198=4\cdot252-5\cdot198\).</div>
+        <div class="step">So <span class="answer">\(18=4\cdot252-5\cdot198\)</span> (i.e. \(s=4,\ t=-5\)).</div>
       </div>
     </div>
     <div class="box extra">
@@ -2275,10 +2281,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Express \(\gcd(33,24)\) as a linear combination of \(33\) and \(24\).</div>
       <div class="steps">
         <div class="step">\(33=1\cdot24+9\); \(24=2\cdot9+6\); \(9=1\cdot6+3\); \(6=2\cdot3+0\Rightarrow\gcd=3\).</div>
-        <div class="step">رجوعًا: \(3=9-1\cdot6\).</div>
+        <div class="step">Back-substitute: \(3=9-1\cdot6\).</div>
         <div class="step">\(6=24-2\cdot9\Rightarrow 3=9-1\cdot(24-2\cdot9)=3\cdot9-1\cdot24\).</div>
         <div class="step">\(9=33-1\cdot24\Rightarrow 3=3\cdot(33-1\cdot24)-1\cdot24=3\cdot33-4\cdot24\).</div>
-        <div class="step">إذن <span class="answer">\(3=3\cdot33-4\cdot24\)</span>.</div>
+        <div class="step">So <span class="answer">\(3=3\cdot33-4\cdot24\)</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2286,8 +2292,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Express \(\gcd(35,15)\) as a linear combination.</div>
       <div class="steps">
         <div class="step">\(35=2\cdot15+5\); \(15=3\cdot5+0\Rightarrow\gcd=5\).</div>
-        <div class="step">من السطر الأول مباشرة: \(5=35-2\cdot15\).</div>
-        <div class="step">إذن <span class="answer">\(5=1\cdot35-2\cdot15\)</span> (\(s=1,\ t=-2\)).</div>
+        <div class="step">Directly from the first line: \(5=35-2\cdot15\).</div>
+        <div class="step">So <span class="answer">\(5=1\cdot35-2\cdot15\)</span> (\(s=1,\ t=-2\)).</div>
       </div>
     </div>
 
@@ -2339,16 +2345,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">A representative is chosen who is either a CS faculty member (37) or a CS major student (83). How many choices?</div>
       <div class="steps">
-        <div class="step">المجموعتان منفصلتان (عضو هيئة تدريس أو طالب، لا تداخل).</div>
-        <div class="step">بقاعدة الجمع: \(37+83=\) <span class="answer">120 طريقة</span>.</div>
+        <div class="step">The two sets are disjoint (a faculty member or a student, no overlap).</div>
+        <div class="step">By the sum rule: \(37+83=\) <span class="answer">120 ways</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides (extended sum rule)</div>
       <div class="title">A student picks one project from three lists of sizes 23, 15, 19. How many projects?</div>
       <div class="steps">
-        <div class="step">القوائم منفصلة، نمدّ قاعدة الجمع لأكثر من مجموعتين.</div>
-        <div class="step">\(23+15+19=\) <span class="answer">57 مشروعًا</span>.</div>
+        <div class="step">The lists are disjoint; extend the sum rule to more than two sets.</div>
+        <div class="step">\(23+15+19=\) <span class="answer">57 projects</span>.</div>
       </div>
     </div>
 
@@ -2363,58 +2369,58 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Chairs are labeled by an uppercase letter then a positive integer \(\le 100\). Largest number of distinct labels?</div>
       <div class="steps">
-        <div class="step">خطوتان: حرف (26 خيارًا) ثم عدد من 1 إلى 100 (100 خيار).</div>
-        <div class="step">بقاعدة الضرب: \(26\times100=\) <span class="answer">2600</span>.</div>
+        <div class="step">Two steps: a letter (26 choices) then a number from 1 to 100 (100 choices).</div>
+        <div class="step">By the product rule: \(26\times100=\) <span class="answer">2600</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — license plates</div>
       <div class="title">Plates = 3 uppercase letters then 3 digits. How many?</div>
       <div class="steps">
-        <div class="step">\(26\cdot26\cdot26\) للأحرف، و\(10\cdot10\cdot10\) للأرقام.</div>
-        <div class="step">\(26^3\cdot10^3=17{,}576{,}000\) \(\Rightarrow\) <span class="answer">17,576,000 لوحة</span>.</div>
+        <div class="step">\(26\cdot26\cdot26\) for the letters, and \(10\cdot10\cdot10\) for the digits.</div>
+        <div class="step">\(26^3\cdot10^3=17{,}576{,}000\) \(\Rightarrow\) <span class="answer">17,576,000 plates</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — counting functions</div>
       <div class="title">How many functions from a set of \(m\) elements to a set of \(n\) elements?</div>
       <div class="steps">
-        <div class="step">كل عنصر من النطاق له \(n\) صور ممكنة، ولدينا \(m\) عناصر.</div>
-        <div class="step">بقاعدة الضرب: \(\underbrace{n\cdot n\cdots n}_{m}=\) <span class="answer">\(n^m\)</span>.</div>
+        <div class="step">Each domain element has \(n\) possible images, and we have \(m\) elements.</div>
+        <div class="step">By the product rule: \(\underbrace{n\cdot n\cdots n}_{m}=\) <span class="answer">\(n^m\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — one-to-one functions</div>
       <div class="title">How many one-to-one functions from \(m\) elements to \(n\) elements?</div>
       <div class="steps">
-        <div class="step"><b>الحالة \(m&gt;n\):</b> لا توجد دالة متباينة (لا يكفي المجال المقابل) \(\Rightarrow\) <span class="answer">0</span>.</div>
-        <div class="step"><b>الحالة \(m\le n\):</b> \(n\) خيارًا لـ \(a_1\)، \(n-1\) لـ \(a_2\)، ... حتى \(n-(m-1)\).</div>
-        <div class="step">العدد = <span class="answer">\(n(n-1)(n-2)\cdots(n-(m-1))\)</span>.</div>
+        <div class="step"><b>Case \(m&gt;n\):</b> there is no injective function (the codomain is too small) \(\Rightarrow\) <span class="answer">0</span>.</div>
+        <div class="step"><b>Case \(m\le n\):</b> \(n\) choices for \(a_1\), \(n-1\) for \(a_2\), … down to \(n-(m-1)\).</div>
+        <div class="step">Count = <span class="answer">\(n(n-1)(n-2)\cdots(n-(m-1))\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — telephone numbering (NANP)</div>
       <div class="title">Old format NYX-NNX-XXXX vs new format NXX-NXX-XXXX, where \(X=0\text{–}9\), \(N=2\text{–}9\), \(Y=0\text{ or }1\).</div>
       <div class="steps">
-        <div class="step">رموز المنطقة NYX: \(8\cdot2\cdot10=160\)؛ NXX: \(8\cdot10\cdot10=800\).</div>
-        <div class="step">رموز المكتب NNX: \(8\cdot8\cdot10=640\)؛ المحطة XXXX: \(10^4=10{,}000\).</div>
-        <div class="step">القديم: \(160\cdot640\cdot10{,}000=\) <span class="answer">1,024,000,000</span>.</div>
-        <div class="step">الجديد: \(800\cdot800\cdot10{,}000=\) <span class="answer">6,400,000,000</span>.</div>
+        <div class="step">Area codes NYX: \(8\cdot2\cdot10=160\); NXX: \(8\cdot10\cdot10=800\).</div>
+        <div class="step">Office codes NNX: \(8\cdot8\cdot10=640\); station XXXX: \(10^4=10{,}000\).</div>
+        <div class="step">Old plan: \(160\cdot640\cdot10{,}000=\) <span class="answer">1,024,000,000</span>.</div>
+        <div class="step">New plan: \(800\cdot800\cdot10{,}000=\) <span class="answer">6,400,000,000</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — combining sum &amp; product</div>
       <div class="title">A label is a single capital letter, OR a capital letter followed by a digit. How many labels?</div>
       <div class="steps">
-        <div class="step">حرف وحده: \(26\). حرف ثم رقم: \(26\cdot10=260\).</div>
-        <div class="step">بقاعدة الجمع: \(26+260=\) <span class="answer">286</span>.</div>
+        <div class="step">A single letter: \(26\). A letter then a digit: \(26\cdot10=260\).</div>
+        <div class="step">By the sum rule: \(26+260=\) <span class="answer">286</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — passwords (sum + product + subtraction)</div>
       <div class="title">Password is 6–8 chars (uppercase letters or digits) with at least one digit. How many?</div>
       <div class="steps">
-        <div class="step">كل خانة لها \(26+10=36\) خيارًا. نطرح ما يخلو من أرقام (26 حرفًا فقط).</div>
+        <div class="step">Each position has \(26+10=36\) choices. Subtract those with no digit (26 letters only).</div>
         <div class="step">\(P_6=36^6-26^6=1{,}867{,}866{,}560\).</div>
         <div class="step">\(P_7=36^7-26^7=70{,}332{,}353{,}920\).</div>
         <div class="step">\(P_8=36^8-26^8=2{,}612{,}282{,}842{,}880\).</div>
@@ -2431,10 +2437,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — bit strings</div>
       <div class="title">How many bit strings of length 8 start with \(1\) <b>or</b> end with \(00\)?</div>
       <div class="steps">
-        <div class="step">تبدأ بـ 1: البتات السبع الباقية حرّة \(\Rightarrow 2^7=128\).</div>
-        <div class="step">تنتهي بـ 00: الست الأولى حرّة \(\Rightarrow 2^6=64\).</div>
-        <div class="step">تبدأ بـ 1 وتنتهي بـ 00 (التداخل): \(2^5=32\).</div>
-        <div class="step">بقاعدة الطرح: \(128+64-32=\) <span class="answer">160</span>.</div>
+        <div class="step">Starts with 1: the remaining seven bits are free \(\Rightarrow 2^7=128\).</div>
+        <div class="step">Ends with 00: the first six bits are free \(\Rightarrow 2^6=64\).</div>
+        <div class="step">Starts with 1 and ends with 00 (the overlap): \(2^5=32\).</div>
+        <div class="step">By the subtraction rule: \(128+64-32=\) <span class="answer">160</span>.</div>
       </div>
     </div>
 
@@ -2446,24 +2452,24 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — circular table</div>
       <div class="title">How many ways to seat 4 people around a circular table (same if everyone has the same left/right neighbor)?</div>
       <div class="steps">
-        <div class="step">ترتيب 4 أشخاص في صف: \(4!=24\).</div>
-        <div class="step">كل ترتيب دائري يُعدّ \(d=4\) مرات (تدوير المقاعد الأربعة).</div>
-        <div class="step">بقاعدة القسمة: \(24/4=\) <span class="answer">6 ترتيبات مختلفة</span>.</div>
+        <div class="step">Arranging 4 people in a row: \(4!=24\).</div>
+        <div class="step">Each circular arrangement is counted \(d=4\) times (rotating the four seats).</div>
+        <div class="step">By the division rule: \(24/4=\) <span class="answer">6 distinct arrangements</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Product rule</div>
       <div class="title">How many 4-digit PINs are there (digits 0–9, repetition allowed)?</div>
       <div class="steps">
-        <div class="step">4 خانات، كل منها 10 خيارات.</div>
-        <div class="step">\(10^4=\) <span class="answer">10,000 رمز</span>.</div>
+        <div class="step">4 positions, each with 10 choices.</div>
+        <div class="step">\(10^4=\) <span class="answer">10,000 codes</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Subtraction rule</div>
       <div class="title">Numbers from 1 to 100 divisible by 2 or 5?</div>
       <div class="steps">
-        <div class="step">على 2: \(50\)؛ على 5: \(20\)؛ على 10 (كلاهما): \(10\).</div>
+        <div class="step">Divisible by 2: \(50\); by 5: \(20\); by 10 (both): \(10\).</div>
         <div class="step">\(50+20-10=\) <span class="answer">60</span>.</div>
       </div>
     </div>
@@ -2481,8 +2487,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides</div>
       <div class="steps">
-        <div class="step">في مجموعة من 8 أشخاص، اثنان على الأقل وُلِدا في نفس يوم الأسبوع (7 أيام، 8 أشخاص).</div>
-        <div class="step">بين أي 366 شخصًا، اثنان على الأقل لهما نفس يوم الميلاد (365 احتمالًا).</div>
+        <div class="step">In a group of 8 people, at least two were born on the same weekday (7 days, 8 people).</div>
+        <div class="step">Among any 366 people, at least two share the same birthday (365 possibilities).</div>
       </div>
     </div>
     <div class="box thm">
@@ -2493,24 +2499,24 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — same birth month</div>
       <div class="title">Minimum students to be sure 3 share a birth month?</div>
       <div class="steps">
-        <div class="step">\(n=12\) شهرًا، نريد \(k+1=3\Rightarrow k=2\).</div>
-        <div class="step">العدد الأدنى \(=kn+1=2(12)+1=\) <span class="answer">25 طالبًا</span>.</div>
+        <div class="step">\(n=12\) months, we want \(k+1=3\Rightarrow k=2\).</div>
+        <div class="step">Minimum number \(=kn+1=2(12)+1=\) <span class="answer">25 students</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — same suit</div>
       <div class="title">How many cards from a 52-card deck guarantee 3 of the same suit?</div>
       <div class="steps">
-        <div class="step">\(n=4\) أنواع (suits)، \(k+1=3\Rightarrow k=2\).</div>
-        <div class="step">\(kn+1=2(4)+1=\) <span class="answer">9 بطاقات</span>.</div>
+        <div class="step">\(n=4\) suits, \(k+1=3\Rightarrow k=2\).</div>
+        <div class="step">\(kn+1=2(4)+1=\) <span class="answer">9 cards</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">How many people guarantee that at least 4 share a birth month?</div>
       <div class="steps">
-        <div class="step">\(n=12\)، \(k+1=4\Rightarrow k=3\).</div>
-        <div class="step">\(kn+1=3(12)+1=\) <span class="answer">37 شخصًا</span>.</div>
+        <div class="step">\(n=12\), \(k+1=4\Rightarrow k=3\).</div>
+        <div class="step">\(kn+1=3(12)+1=\) <span class="answer">37 people</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -2518,7 +2524,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">If 100 balls go into 9 boxes, at least how many in one box?</div>
       <div class="steps">
         <div class="step">\(\lceil 100/9\rceil=\lceil 11.1\rceil=12\).</div>
-        <div class="step">صندوق واحد على الأقل فيه <span class="answer">12 كرة</span>.</div>
+        <div class="step">At least one box contains <span class="answer">12 balls</span>.</div>
       </div>
     </div>
 
@@ -2533,7 +2539,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Length-4 lists from \(\{A,B,C,D,E,F,G\}\), repetition allowed?</div>
       <div class="steps">
-        <div class="step">كل خانة 7 خيارات، 4 خانات.</div>
+        <div class="step">Each position has 7 choices, 4 positions.</div>
         <div class="step">\(7^4=\) <span class="answer">2401</span>.</div>
       </div>
     </div>
@@ -2551,7 +2557,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Length-4 lists from 7 letters, repetition <b>not</b> allowed?</div>
       <div class="steps">
-        <div class="step">7 ثم 6 ثم 5 ثم 4 (يقل الخيار بعد كل اختيار).</div>
+        <div class="step">7 then 6 then 5 then 4 (choices decrease after each pick).</div>
         <div class="step">\(7\cdot6\cdot5\cdot4=P(7,4)=\) <span class="answer">840</span>.</div>
       </div>
     </div>
@@ -2559,7 +2565,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Permutations of \(S=\{a,b,c\}\)?</div>
       <div class="steps">
-        <div class="step">القائمة: abc, acb, bac, bca, cab, cba.</div>
+        <div class="step">The list: abc, acb, bac, bca, cab, cba.</div>
         <div class="step">\(P(3,3)=3!=\) <span class="answer">6</span>.</div>
       </div>
     </div>
@@ -2567,7 +2573,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — prizes</div>
       <div class="title">Pick 1st, 2nd, 3rd prize winners from 100 people?</div>
       <div class="steps">
-        <div class="step">الترتيب مهم (مراكز مختلفة)، بلا تكرار.</div>
+        <div class="step">Order matters (different places), without repetition.</div>
         <div class="step">\(P(100,3)=100\cdot99\cdot98=\) <span class="answer">970,200</span>.</div>
       </div>
     </div>
@@ -2575,15 +2581,15 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — saleswoman</div>
       <div class="title">8 cities, start fixed, order the other 7 freely?</div>
       <div class="steps">
-        <div class="step">المدينة الأولى ثابتة، نرتّب الـ 7 الباقية.</div>
-        <div class="step">\(7!=\) <span class="answer">5040 مسارًا</span>.</div>
+        <div class="step">The first city is fixed; arrange the remaining 7.</div>
+        <div class="step">\(7!=\) <span class="answer">5040 routes</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — string ABC</div>
       <div class="title">Permutations of ABCDEFGH containing the block "ABC"?</div>
       <div class="steps">
-        <div class="step">نعامل ABC ككتلة واحدة \(\Rightarrow\) 6 أغراض: [ABC], D, E, F, G, H.</div>
+        <div class="step">Treat ABC as a single block \(\Rightarrow\) 6 objects: [ABC], D, E, F, G, H.</div>
         <div class="step">\(6!=\) <span class="answer">720</span>.</div>
       </div>
     </div>
@@ -2629,23 +2635,23 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">5-card hands from 52 cards; and selecting 47 of 52.</div>
       <div class="steps">
         <div class="step">\(C(52,5)=\dfrac{52!}{5!\,47!}=\) <span class="answer">2,598,960</span>.</div>
-        <div class="step">بالتماثل: \(C(52,47)=C(52,5)=\) <span class="answer">2,598,960</span>.</div>
+        <div class="step">By symmetry: \(C(52,47)=C(52,5)=\) <span class="answer">2,598,960</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Permutation vs combination</div>
       <div class="title">From 8 books, (a) arrange 3 on a shelf; (b) choose 3 to give away.</div>
       <div class="steps">
-        <div class="step">(a) الترتيب مهم: \(P(8,3)=8\cdot7\cdot6=\) <span class="answer">336</span>.</div>
-        <div class="step">(b) الترتيب لا يهم: \(C(8,3)=\dfrac{8\cdot7\cdot6}{6}=\) <span class="answer">56</span>.</div>
+        <div class="step">(a) Order matters: \(P(8,3)=8\cdot7\cdot6=\) <span class="answer">336</span>.</div>
+        <div class="step">(b) Order does not matter: \(C(8,3)=\dfrac{8\cdot7\cdot6}{6}=\) <span class="answer">56</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Committee</div>
       <div class="title">A committee of 4 from 6 men and 5 women, with exactly 2 men.</div>
       <div class="steps">
-        <div class="step">اختر رجلين: \(C(6,2)=15\)؛ اختر امرأتين: \(C(5,2)=10\).</div>
-        <div class="step">بقاعدة الضرب: \(15\cdot10=\) <span class="answer">150 لجنة</span>.</div>
+        <div class="step">Choose two men: \(C(6,2)=15\); choose two women: \(C(5,2)=10\).</div>
+        <div class="step">By the product rule: \(15\cdot10=\) <span class="answer">150 committees</span>.</div>
       </div>
     </div>
 
@@ -2692,23 +2698,23 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">Coefficient of \(x^{12}y^{13}\) in \((x+y)^{25}\)?</div>
       <div class="steps">
-        <div class="step">الحد العام \(\binom{25}{k}x^{25-k}y^k\)؛ نريد \(y^{13}\Rightarrow k=13\).</div>
-        <div class="step">المعامل = <span class="answer">\(\binom{25}{13}=5{,}200{,}300\)</span>.</div>
+        <div class="step">General term \(\binom{25}{k}x^{25-k}y^k\); we want \(y^{13}\Rightarrow k=13\).</div>
+        <div class="step">Coefficient = <span class="answer">\(\binom{25}{13}=5{,}200{,}300\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides</div>
       <div class="title">Coefficient of \(x^{12}y^{13}\) in \((2x-3y)^{25}\)?</div>
       <div class="steps">
-        <div class="step">الحد العام \(\binom{25}{k}(2x)^{25-k}(-3y)^k\)؛ نأخذ \(k=13\).</div>
-        <div class="step">المعامل = <span class="answer">\(\binom{25}{13}\,2^{12}\,(-3)^{13}\)</span>.</div>
+        <div class="step">General term \(\binom{25}{k}(2x)^{25-k}(-3y)^k\); take \(k=13\).</div>
+        <div class="step">Coefficient = <span class="answer">\(\binom{25}{13}\,2^{12}\,(-3)^{13}\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides</div>
       <div class="title">Expand \((x+y)^4\).</div>
       <div class="steps">
-        <div class="step">معاملات صفّ باسكال رقم 4: \(1,4,6,4,1\).</div>
+        <div class="step">Coefficients of Pascal's row 4: \(1,4,6,4,1\).</div>
         <div class="step"><span class="answer">\((x+y)^4=x^4+4x^3y+6x^2y^2+4xy^3+y^4\)</span>.</div>
       </div>
     </div>
@@ -2739,7 +2745,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — MAST</div>
       <div class="title">Words of 3 distinct letters from MAST?</div>
       <div class="steps">
-        <div class="step">حروف MAST كلها متمايزة (4 حروف)، نختار ونرتّب 3.</div>
+        <div class="step">The letters of MAST are all distinct (4 letters); choose and arrange 3.</div>
         <div class="step">\(P(4,3)=\dfrac{4!}{(4-3)!}=4!=\) <span class="answer">24</span>.</div>
       </div>
     </div>
@@ -2747,7 +2753,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — BANANA</div>
       <div class="title">Distinguishable permutations of BANANA?</div>
       <div class="steps">
-        <div class="step">الحروف: B×1، A×3، N×2، والمجموع \(n=6\).</div>
+        <div class="step">Letters: B×1, A×3, N×2, with total \(n=6\).</div>
         <div class="step">\(\dfrac{6!}{1!\,3!\,2!}=\dfrac{720}{1\cdot6\cdot2}=\dfrac{720}{12}=\) <span class="answer">60</span>.</div>
       </div>
     </div>
@@ -2755,7 +2761,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Distinguishable arrangements of MISSISSIPPI?</div>
       <div class="steps">
-        <div class="step">M×1، I×4، S×4، P×2، \(n=11\).</div>
+        <div class="step">M×1, I×4, S×4, P×2, \(n=11\).</div>
         <div class="step">\(\dfrac{11!}{1!\,4!\,4!\,2!}=\dfrac{39{,}916{,}800}{1\cdot24\cdot24\cdot2}=\) <span class="answer">34,650</span>.</div>
       </div>
     </div>
@@ -2763,7 +2769,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Arrangements of the letters in SUCCESS?</div>
       <div class="steps">
-        <div class="step">S×3، U×1، C×2، E×1، \(n=7\).</div>
+        <div class="step">S×3, U×1, C×2, E×1, \(n=7\).</div>
         <div class="step">\(\dfrac{7!}{3!\,2!}=\dfrac{5040}{12}=\) <span class="answer">420</span>.</div>
       </div>
     </div>
@@ -2803,16 +2809,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides</div>
       <div class="steps">
-        <div class="step">\(A=\{0,1,2\},\ B=\{a,b\}\): المجموعة \(\{(0,a),(0,b),(1,a),(2,b)\}\) علاقة من \(A\) إلى \(B\).</div>
-        <div class="step">\(A=\{1,2,3,4\}\)، العلاقة \(R=\{(a,b)\mid a\text{ divides }b\}\) هي \((1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)\).</div>
+        <div class="step">\(A=\{0,1,2\},\ B=\{a,b\}\): the set \(\{(0,a),(0,b),(1,a),(2,b)\}\) is a relation from \(A\) to \(B\).</div>
+        <div class="step">\(A=\{1,2,3,4\}\), the relation \(R=\{(a,b)\mid a\text{ divides }b\}\) is \((1,1),(1,2),(1,3),(1,4),(2,2),(2,4),(3,3),(4,4)\).</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — counting relations</div>
       <div class="title">How many relations are there on a set \(A\) with \(n\) elements?</div>
       <div class="steps">
-        <div class="step">العلاقة على \(A\) مجموعة جزئية من \(A\times A\)، و\(|A\times A|=n^2\).</div>
-        <div class="step">عدد المجموعات الجزئية لمجموعة فيها \(n^2\) عنصرًا هو <span class="answer">\(2^{\,n^{2}}\)</span>.</div>
+        <div class="step">A relation on \(A\) is a subset of \(A\times A\), and \(|A\times A|=n^2\).</div>
+        <div class="step">The number of subsets of a set with \(n^2\) elements is <span class="answer">\(2^{\,n^{2}}\)</span>.</div>
       </div>
     </div>
     <div class="box note">
@@ -2828,15 +2834,15 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — on \(A=\{1,2,3\}\)</div>
       <div class="title">\(R_1=\{(1,1),(1,2),(2,1),(2,2),(3,3)\}\), \(R_2=\{(1,1),(1,2),(2,1),(2,2)\}\), \(R_3=\varnothing\). Which is reflexive?</div>
       <div class="steps">
-        <div class="step">للانعكاس يجب وجود \((1,1),(2,2),(3,3)\) كلها.</div>
-        <div class="step">\(R_1\): موجودة كلها \(\Rightarrow\) <span class="answer">انعكاسية</span>. \(R_2\): ينقص \((3,3)\). \(R_3\): فارغة.</div>
+        <div class="step">For reflexivity all of \((1,1),(2,2),(3,3)\) must be present.</div>
+        <div class="step">\(R_1\): all present \(\Rightarrow\) <span class="answer">reflexive</span>. \(R_2\): missing \((3,3)\). \(R_3\): empty.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — on the integers</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(R_1\ (a\le a)\)، \(R_3\)، \(R_4\ (a=a)\).</div>
-        <div class="step">غير انعكاسية: \(R_2\) (لأن \(3\not&gt;3\))، \(R_5\) (لأن \(3\ne 4\))، \(R_6\) (لأن \(4+4\not\le3\)).</div>
+        <div class="step">Reflexive: \(R_1\ (a\le a)\), \(R_3\), \(R_4\ (a=a)\).</div>
+        <div class="step">Not reflexive: \(R_2\) (because \(3\not&gt;3\)), \(R_5\) (because \(3\ne 4\)), \(R_6\) (because \(4+4\not\le3\)).</div>
       </div>
     </div>
 
@@ -2848,8 +2854,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — on \(A=\{1,2,3\}\)</div>
       <div class="title">\(R_1=\{(1,1),(1,2),(2,1),(2,2),(3,3)\}\), \(R_2=\{(1,1),(1,2),(2,2)\}\). Which is symmetric?</div>
       <div class="steps">
-        <div class="step">\(R_1\): لكل زوج معكوسه موجود \(\Rightarrow\) <span class="answer">متماثلة</span>.</div>
-        <div class="step">\(R_2\): فيها \((1,2)\) لكن ليس \((2,1)\) \(\Rightarrow\) غير متماثلة.</div>
+        <div class="step">\(R_1\): every pair has its reverse present \(\Rightarrow\) <span class="answer">symmetric</span>.</div>
+        <div class="step">\(R_2\): contains \((1,2)\) but not \((2,1)\) \(\Rightarrow\) not symmetric.</div>
       </div>
     </div>
 
@@ -2862,8 +2868,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — on \(A=\{1,2,3\}\)</div>
       <div class="title">\(R_1=\{(1,1),(1,2),(2,1),(2,2),(3,3)\}\), \(R_2=\{(1,1),(1,2)\}\). Which is antisymmetric?</div>
       <div class="steps">
-        <div class="step">\(R_1\): فيها \((1,2)\) و\((2,1)\) مع \(1\ne2\) \(\Rightarrow\) ليست متماثلة عكسيًا.</div>
-        <div class="step">\(R_2\): لا يوجد زوج وعكسه لعنصرين مختلفين \(\Rightarrow\) <span class="answer">متماثلة عكسيًا</span>.</div>
+        <div class="step">\(R_1\): contains \((1,2)\) and \((2,1)\) with \(1\ne2\) \(\Rightarrow\) not antisymmetric.</div>
+        <div class="step">\(R_2\): no pair and its reverse for two distinct elements \(\Rightarrow\) <span class="answer">antisymmetric</span>.</div>
       </div>
     </div>
 
@@ -2875,9 +2881,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — on \(A=\{1,2,3\}\)</div>
       <div class="title">\(R_1=\{(1,1),(1,2),(2,3),(1,3)\}\), \(R_2=\{(1,1),(1,2),(2,2),(2,3)\}\), \(R_3=\{(1,1),(1,2),(1,3),(3,3)\}\). Which are transitive?</div>
       <div class="steps">
-        <div class="step">\(R_1\): \((1,2),(2,3)\Rightarrow(1,3)\) موجود \(\Rightarrow\) <span class="answer">متعدّية</span>.</div>
-        <div class="step">\(R_2\): \((1,2),(2,3)\Rightarrow(1,3)\) مفقود \(\Rightarrow\) ليست متعدّية.</div>
-        <div class="step">\(R_3\): لا تخالف الشرط \(\Rightarrow\) <span class="answer">متعدّية</span>.</div>
+        <div class="step">\(R_1\): \((1,2),(2,3)\Rightarrow(1,3)\) present \(\Rightarrow\) <span class="answer">transitive</span>.</div>
+        <div class="step">\(R_2\): \((1,2),(2,3)\Rightarrow(1,3)\) missing \(\Rightarrow\) not transitive.</div>
+        <div class="step">\(R_3\): does not violate the condition \(\Rightarrow\) <span class="answer">transitive</span>.</div>
       </div>
     </div>
     <div class="box note">
@@ -2896,17 +2902,17 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Is \(R=\{(1,1),(2,2),(3,3)\}\) on \(\{1,2,3\}\) reflexive / symmetric / transitive?</div>
       <div class="steps">
-        <div class="step">كل الأقطار موجودة \(\Rightarrow\) انعكاسية.</div>
-        <div class="step">لا أزواج خارج القطر \(\Rightarrow\) متماثلة، متماثلة عكسيًا، ومتعدّية (جميعها) — هذه علاقة المساواة وهي <span class="answer">علاقة تكافؤ</span>.</div>
+        <div class="step">All diagonal pairs present \(\Rightarrow\) reflexive.</div>
+        <div class="step">No off-diagonal pairs \(\Rightarrow\) symmetric, antisymmetric, and transitive (all) — this is the equality relation, an <span class="answer">equivalence relation</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Classify \(R=\{(1,2),(2,1),(1,1)\}\) on \(\{1,2\}\).</div>
       <div class="steps">
-        <div class="step">انعكاسية؟ ينقص \((2,2)\) \(\Rightarrow\) لا.</div>
-        <div class="step">متماثلة؟ \((1,2)\) و\((2,1)\) موجودان \(\Rightarrow\) نعم.</div>
-        <div class="step">متعدّية؟ \((2,1),(1,2)\Rightarrow(2,2)\) مفقود \(\Rightarrow\) <span class="answer">لا</span>.</div>
+        <div class="step">Reflexive? Missing \((2,2)\) \(\Rightarrow\) no.</div>
+        <div class="step">Symmetric? \((1,2)\) and \((2,1)\) present \(\Rightarrow\) yes.</div>
+        <div class="step">Transitive? \((2,1),(1,2)\Rightarrow(2,2)\) missing \(\Rightarrow\) <span class="answer">no</span>.</div>
       </div>
     </div>
 
@@ -2920,7 +2926,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\(R_1\cup R_2=\{(1,1),(1,2),(1,3),(1,4),(2,2),(3,3)\}\).</div>
         <div class="step">\(R_1\cap R_2=\{(1,1)\}\).</div>
-        <div class="step">\(R_1-R_2=\{(2,2),(3,3)\}\)؛ \(R_2-R_1=\{(1,2),(1,3),(1,4)\}\).</div>
+        <div class="step">\(R_1-R_2=\{(2,2),(3,3)\}\); \(R_2-R_1=\{(1,2),(1,3),(1,4)\}\).</div>
       </div>
     </div>
 
@@ -2933,8 +2939,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">\(R=\{(1,a),(2,d),(3,a),(3,b),(3,d)\}\), \(S=\{(b,x),(b,z),(c,y),(d,z)\}\). Find \(S\circ R\).</div>
       <div class="steps">
-        <div class="step">نتتبّع جسرًا \(b\in B\): من \(2\to d\to z\) فينتج \((2,z)\).</div>
-        <div class="step">من \(3\to b\to x\) و\(3\to b\to z\) ينتج \((3,x),(3,z)\)؛ ومن \(3\to d\to z\) (مكرّر).</div>
+        <div class="step">Trace through a bridge \(b\in B\): from \(2\to d\to z\) gives \((2,z)\).</div>
+        <div class="step">From \(3\to b\to x\) and \(3\to b\to z\) gives \((3,x),(3,z)\); and \(3\to d\to z\) (duplicate).</div>
         <div class="step"><span class="answer">\(S\circ R=\{(2,z),(3,x),(3,z)\}\)</span>.</div>
       </div>
     </div>
@@ -2947,8 +2953,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">\(R=\{(1,1),(2,1),(3,2),(4,3)\}\). Find \(R^2,R^3,R^4\).</div>
       <div class="steps">
         <div class="step">\(R^2=R\circ R=\{(1,1),(2,1),(3,1),(4,2)\}\).</div>
-        <div class="step">\(R^3=\{(1,1),(2,1),(3,1),(4,1)\}\)، و\(R^4=R^3\).</div>
-        <div class="step">إذن \(R^n=R^3\) لكل <span class="answer">\(n\ge3\)</span>.</div>
+        <div class="step">\(R^3=\{(1,1),(2,1),(3,1),(4,1)\}\), and \(R^4=R^3\).</div>
+        <div class="step">So \(R^n=R^3\) for all <span class="answer">\(n\ge3\)</span>.</div>
       </div>
     </div>
 
@@ -2968,7 +2974,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides</div>
       <div class="title">\(A=\{1,2,3\},B=\{1,2\}\), \(R=\{(a,b)\mid a&gt;b\}=\{(2,1),(3,1),(3,2)\}\).</div>
       <div class="steps">
-        <div class="step">الصفوف \(1,2,3\) والأعمدة \(1,2\): \(m_{21}=m_{31}=m_{32}=1\) والباقي \(0\).</div>
+        <div class="step">Rows \(1,2,3\) and columns \(1,2\): \(m_{21}=m_{31}=m_{32}=1\) and the rest \(0\).</div>
         <div class="step">\(M_R=\begin{bmatrix}0&amp;0\\1&amp;0\\1&amp;1\end{bmatrix}\).</div>
       </div>
     </div>
@@ -2976,9 +2982,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — read properties from a matrix</div>
       <div class="title">\(M_R=\begin{bmatrix}1&amp;1&amp;0\\1&amp;1&amp;1\\0&amp;1&amp;1\end{bmatrix}\). Reflexive? symmetric? antisymmetric?</div>
       <div class="steps">
-        <div class="step">القطر كلّه \(1\) \(\Rightarrow\) <span class="answer">انعكاسية</span>.</div>
-        <div class="step">المصفوفة متماثلة (\(m_{ij}=m_{ji}\)) \(\Rightarrow\) <span class="answer">متماثلة</span>.</div>
-        <div class="step">\(m_{12}=m_{21}=1\) مع \(1\ne2\) \(\Rightarrow\) ليست متماثلة عكسيًا.</div>
+        <div class="step">The whole diagonal is \(1\) \(\Rightarrow\) <span class="answer">reflexive</span>.</div>
+        <div class="step">The matrix is symmetric (\(m_{ij}=m_{ji}\)) \(\Rightarrow\) <span class="answer">symmetric</span>.</div>
+        <div class="step">\(m_{12}=m_{21}=1\) with \(1\ne2\) \(\Rightarrow\) not antisymmetric.</div>
       </div>
     </div>
 
@@ -3027,7 +3033,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">نقرأ كل سهم كزوج مرتّب (المبدأ ← المنتهى).</div>
+        <div class="step">Read each arrow as an ordered pair (initial → terminal).</div>
         <div class="step"><span class="answer">\((1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,3),(4,1),(4,3)\)</span>.</div>
       </div>
     </div>
@@ -3056,9 +3062,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">الحوافّ: \(a\to b,\ b\to d,\ d\to b\). الانعكاس؟ لا حلقات \(\Rightarrow\) لا.</div>
-        <div class="step">متماثلة؟ \(a\to b\) بلا \(b\to a\) \(\Rightarrow\) لا. متماثلة عكسيًا؟ \(b\leftrightarrow d\) \(\Rightarrow\) لا.</div>
-        <div class="step">متعدّية؟ \(a\to b,\ b\to d\) لكن لا \(a\to d\) \(\Rightarrow\) <span class="answer">لا</span>.</div>
+        <div class="step">Edges: \(a\to b,\ b\to d,\ d\to b\). Reflexive? No loops \(\Rightarrow\) no.</div>
+        <div class="step">Symmetric? \(a\to b\) without \(b\to a\) \(\Rightarrow\) no. Antisymmetric? \(b\leftrightarrow d\) \(\Rightarrow\) no.</div>
+        <div class="step">Transitive? \(a\to b,\ b\to d\) but no \(a\to d\) \(\Rightarrow\) <span class="answer">no</span>.</div>
       </div>
     </div>
     <div class="box ex">
@@ -3076,9 +3082,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">الحوافّ: \(a\to c,\ c\to b\). انعكاسية؟ لا حلقات \(\Rightarrow\) لا.</div>
-        <div class="step">متماثلة؟ لا \(c\to a\) \(\Rightarrow\) لا. متماثلة عكسيًا؟ لا حافّة عائدة \(\Rightarrow\) <span class="answer">نعم</span>.</div>
-        <div class="step">متعدّية؟ \(a\to c,\ c\to b\) لكن لا \(a\to b\) \(\Rightarrow\) <span class="answer">لا</span>.</div>
+        <div class="step">Edges: \(a\to c,\ c\to b\). Reflexive? No loops \(\Rightarrow\) no.</div>
+        <div class="step">Symmetric? No \(c\to a\) \(\Rightarrow\) no. Antisymmetric? No returning edge \(\Rightarrow\) <span class="answer">yes</span>.</div>
+        <div class="step">Transitive? \(a\to c,\ c\to b\) but no \(a\to b\) \(\Rightarrow\) <span class="answer">no</span>.</div>
       </div>
     </div>
     <div class="box extra">
@@ -3086,7 +3092,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="title">Write the zero-one matrix of \(R=\{(1,1),(1,3),(2,2),(3,1)\}\) on \(\{1,2,3\}\); is it symmetric?</div>
       <div class="steps">
         <div class="step">\(M_R=\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{bmatrix}\).</div>
-        <div class="step">\(m_{13}=m_{31}=1\) والباقي متماثل \(\Rightarrow\) <span class="answer">متماثلة</span>. (لكن \(m_{33}=0\) \(\Rightarrow\) غير انعكاسية.)</div>
+        <div class="step">\(m_{13}=m_{31}=1\) and the rest symmetric \(\Rightarrow\) <span class="answer">symmetric</span>. (But \(m_{33}=0\) \(\Rightarrow\) not reflexive.)</div>
       </div>
     </div>
 
@@ -3105,16 +3111,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · Three closures</div>
       <div class="title">\(R=\{(1,2),(2,3)\}\) on \(\{1,2,3\}\).</div>
       <div class="steps">
-        <div class="step">الانعكاسي: نضيف \((1,1),(2,2),(3,3)\) \(\Rightarrow\{(1,1),(1,2),(2,2),(2,3),(3,3)\}\).</div>
-        <div class="step">المتماثل: نضيف \((2,1),(3,2)\) \(\Rightarrow\{(1,2),(2,1),(2,3),(3,2)\}\).</div>
-        <div class="step">المتعدّي: \((1,2),(2,3)\Rightarrow(1,3)\) \(\Rightarrow\{(1,2),(2,3),(1,3)\}\).</div>
+        <div class="step">Reflexive closure: add \((1,1),(2,2),(3,3)\) \(\Rightarrow\{(1,1),(1,2),(2,2),(2,3),(3,3)\}\).</div>
+        <div class="step">Symmetric closure: add \((2,1),(3,2)\) \(\Rightarrow\{(1,2),(2,1),(2,3),(3,2)\}\).</div>
+        <div class="step">Transitive closure: \((1,2),(2,3)\Rightarrow(1,3)\) \(\Rightarrow\{(1,2),(2,3),(1,3)\}\).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Symmetric closure of \(R=\{(a,b),(b,c),(a,c)\}\)?</div>
       <div class="steps">
-        <div class="step">نضيف معكوس كل زوج: \((b,a),(c,b),(c,a)\).</div>
+        <div class="step">Add the reverse of each pair: \((b,a),(c,b),(c,a)\).</div>
         <div class="step"><span class="answer">\(\{(a,b),(b,a),(b,c),(c,b),(a,c),(c,a)\}\)</span>.</div>
       </div>
     </div>
@@ -3129,27 +3135,27 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — equal length strings</div>
       <div class="title">\(a\,R\,b \iff l(a)=l(b)\) (same string length). Equivalence relation?</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(l(a)=l(a)\) \(\Rightarrow aRa\).</div>
-        <div class="step">متماثلة: \(l(a)=l(b)\Rightarrow l(b)=l(a)\).</div>
-        <div class="step">متعدّية: \(l(a)=l(b)\) و\(l(b)=l(c)\Rightarrow l(a)=l(c)\). إذن <span class="answer">علاقة تكافؤ</span>.</div>
+        <div class="step">Reflexive: \(l(a)=l(a)\) \(\Rightarrow aRa\).</div>
+        <div class="step">Symmetric: \(l(a)=l(b)\Rightarrow l(b)=l(a)\).</div>
+        <div class="step">Transitive: \(l(a)=l(b)\) and \(l(b)=l(c)\Rightarrow l(a)=l(c)\). Hence <span class="answer">an equivalence relation</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — congruence mod \(m\)</div>
       <div class="title">\(R=\{(a,b)\mid a\equiv b\!\pmod m\}\) on \(\mathbb Z\) (with \(m&gt;1\)). Equivalence relation?</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(a-a=0=0\cdot m\Rightarrow a\equiv a\).</div>
-        <div class="step">متماثلة: \(a-b=km\Rightarrow b-a=(-k)m\Rightarrow b\equiv a\).</div>
-        <div class="step">متعدّية: \(a-b=km,\ b-c=lm\Rightarrow a-c=(k+l)m\Rightarrow a\equiv c\). إذن <span class="answer">علاقة تكافؤ</span>.</div>
+        <div class="step">Reflexive: \(a-a=0=0\cdot m\Rightarrow a\equiv a\).</div>
+        <div class="step">Symmetric: \(a-b=km\Rightarrow b-a=(-k)m\Rightarrow b\equiv a\).</div>
+        <div class="step">Transitive: \(a-b=km,\ b-c=lm\Rightarrow a-c=(k+l)m\Rightarrow a\equiv c\). Hence <span class="answer">an equivalence relation</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — "divides" is NOT an equivalence relation</div>
       <div class="title">Is "\(a\mid b\)" on \(\mathbb Z^+\) an equivalence relation?</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(a\mid a\) \(\Rightarrow\) نعم.</div>
-        <div class="step">متماثلة: \(2\mid4\) لكن \(4\nmid2\) \(\Rightarrow\) <span class="answer">ليست متماثلة</span>.</div>
-        <div class="step">متعدّية: \(a\mid b,\ b\mid c\Rightarrow a\mid c\) \(\Rightarrow\) نعم. لكن لعدم التماثل ليست علاقة تكافؤ (هي ترتيب جزئي).</div>
+        <div class="step">Reflexive: \(a\mid a\) \(\Rightarrow\) yes.</div>
+        <div class="step">Symmetric: \(2\mid4\) but \(4\nmid2\) \(\Rightarrow\) <span class="answer">not symmetric</span>.</div>
+        <div class="step">Transitive: \(a\mid b,\ b\mid c\Rightarrow a\mid c\) \(\Rightarrow\) yes. But since it is not symmetric it is not an equivalence relation (it is a partial order).</div>
       </div>
     </div>
     <div class="box def">
@@ -3167,25 +3173,25 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · From slides — partition test</div>
       <div class="title">\(S=\{1,\dots,10\}\). Is \(\{A,B\}\) a partition?</div>
       <div class="steps">
-        <div class="step">\(A=\{1,3,5,7,9\},B=\{2,4,6,8,10\}\): يغطّيان \(S\) ومنفصلان \(\Rightarrow\) <span class="answer">نعم</span>.</div>
-        <div class="step">\(A=\{1,3,5,7\},B=\{2,4,6,8,10\}\): العنصر \(9\) مفقود \(\Rightarrow\) <span class="answer">لا</span>.</div>
-        <div class="step">\(A=\{1,2,3,5,7,9\},B=\{2,4,6,8,10\}\): \(2\) في كليهما (تداخل) \(\Rightarrow\) <span class="answer">لا</span>.</div>
+        <div class="step">\(A=\{1,3,5,7,9\},B=\{2,4,6,8,10\}\): they cover \(S\) and are disjoint \(\Rightarrow\) <span class="answer">yes</span>.</div>
+        <div class="step">\(A=\{1,3,5,7\},B=\{2,4,6,8,10\}\): the element \(9\) is missing \(\Rightarrow\) <span class="answer">no</span>.</div>
+        <div class="step">\(A=\{1,2,3,5,7,9\},B=\{2,4,6,8,10\}\): \(2\) is in both (overlap) \(\Rightarrow\) <span class="answer">no</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Equivalence classes of "\(\equiv \pmod 3\)" on \(\mathbb Z\)?</div>
       <div class="steps">
-        <div class="step">تُصنَّف الأعداد حسب الباقي عند القسمة على 3.</div>
-        <div class="step"><span class="answer">\([0]=\{\dots,-3,0,3,\dots\},\ [1]=\{\dots,1,4,\dots\},\ [2]=\{\dots,2,5,\dots\}\)</span> — ثلاثة صفوف.</div>
+        <div class="step">The integers are classified by their remainder modulo 3.</div>
+        <div class="step"><span class="answer">\([0]=\{\dots,-3,0,3,\dots\},\ [1]=\{\dots,1,4,\dots\},\ [2]=\{\dots,2,5,\dots\}\)</span> — three classes.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Is \(\{\{1,2\},\{3\},\{4,5\}\}\) a partition of \(\{1,2,3,4,5\}\)?</div>
       <div class="steps">
-        <div class="step">كل الكتل غير فارغة، منفصلة، واتحادها \(\{1,2,3,4,5\}\).</div>
-        <div class="step"><span class="answer">نعم، تجزئة صحيحة</span>.</div>
+        <div class="step">All blocks are nonempty, disjoint, and their union is \(\{1,2,3,4,5\}\).</div>
+        <div class="step"><span class="answer">Yes, a valid partition</span>.</div>
       </div>
     </div>
 
@@ -3201,22 +3207,22 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — \(\ge\) is a partial order on \(\mathbb Z\)</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(a\ge a\). متماثلة عكسيًا: \(a\ge b\) و\(b\ge a\Rightarrow a=b\).</div>
-        <div class="step">متعدّية: \(a\ge b,\ b\ge c\Rightarrow a\ge c\). إذن \((\mathbb Z,\ge)\) <span class="answer">poset</span>.</div>
+        <div class="step">Reflexive: \(a\ge a\). Antisymmetric: \(a\ge b\) and \(b\ge a\Rightarrow a=b\).</div>
+        <div class="step">Transitive: \(a\ge b,\ b\ge c\Rightarrow a\ge c\). Hence \((\mathbb Z,\ge)\) is a <span class="answer">poset</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — divisibility on \(\mathbb Z^+\)</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(a\mid a\). متماثلة عكسيًا: \(a\mid b\) و\(b\mid a\) (موجبان) \(\Rightarrow a=b\).</div>
-        <div class="step">متعدّية: \(b=ak,\ c=bl\Rightarrow c=a(kl)\Rightarrow a\mid c\). إذن \((\mathbb Z^+,\mid)\) <span class="answer">poset</span>.</div>
+        <div class="step">Reflexive: \(a\mid a\). Antisymmetric: \(a\mid b\) and \(b\mid a\) (positive) \(\Rightarrow a=b\).</div>
+        <div class="step">Transitive: \(b=ak,\ c=bl\Rightarrow c=a(kl)\Rightarrow a\mid c\). Hence \((\mathbb Z^+,\mid)\) is a <span class="answer">poset</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · From slides — inclusion \(\subseteq\) on \(\mathcal P(S)\)</div>
       <div class="steps">
-        <div class="step">انعكاسية: \(A\subseteq A\). متماثلة عكسيًا: \(A\subseteq B,\ B\subseteq A\Rightarrow A=B\). متعدّية: \(A\subseteq B\subseteq C\Rightarrow A\subseteq C\).</div>
-        <div class="step">إذن \((\mathcal P(S),\subseteq)\) <span class="answer">poset</span>.</div>
+        <div class="step">Reflexive: \(A\subseteq A\). Antisymmetric: \(A\subseteq B,\ B\subseteq A\Rightarrow A=B\). Transitive: \(A\subseteq B\subseteq C\Rightarrow A\subseteq C\).</div>
+        <div class="step">Hence \((\mathcal P(S),\subseteq)\) is a <span class="answer">poset</span>.</div>
       </div>
     </div>
     <div class="box note">
@@ -3246,15 +3252,15 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Is "\(&lt;\)" (strictly less than) a partial order on \(\mathbb Z\)?</div>
       <div class="steps">
-        <div class="step">انعكاسية؟ \(a&lt;a\) خطأ \(\Rightarrow\) <span class="answer">لا</span> (تفشل الانعكاسية، فليست ترتيبًا جزئيًا).</div>
+        <div class="step">Reflexive? \(a&lt;a\) is false \(\Rightarrow\) <span class="answer">no</span> (reflexivity fails, so it is not a partial order).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">In \((\{1,2,4,8\},\mid)\), draw the order; what is the chain?</div>
       <div class="steps">
-        <div class="step">\(1\mid2\mid4\mid8\) — كل عنصر يقسم التالي.</div>
-        <div class="step">إنها <span class="answer">سلسلة (chain)</span>: مخطّط هاس خطّ عمودي \(1\!-\!2\!-\!4\!-\!8\).</div>
+        <div class="step">\(1\mid2\mid4\mid8\) — each element divides the next.</div>
+        <div class="step">It is a <span class="answer">chain</span>: the Hasse diagram is a vertical line \(1\!-\!2\!-\!4\!-\!8\).</div>
       </div>
     </div>
 
@@ -3367,7 +3373,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="steps">
         <div class="step">\(\deg(a)=2,\ \deg(b)=\deg(c)=\deg(f)=4,\ \deg(d)=1,\ \deg(e)=3,\ \deg(g)=0\).</div>
         <div class="step">\(N(a)=\{b,f\},\ N(b)=\{a,c,e,f\},\ N(c)=\{b,d,e,f\},\ N(d)=\{c\},\ N(e)=\{b,c,f\},\ N(f)=\{a,b,c,e\},\ N(g)=\varnothing\).</div>
-        <div class="step">\(g\) معزول (درجة 0)، و\(d\) متدلٍّ (درجة 1). مجموع الدرجات \(=18=2\times 9\) حافّة. <span class="answer">✓ نظرية المصافحة</span>.</div>
+        <div class="step">\(g\) is isolated (degree 0), and \(d\) is pendant (degree 1). Sum of degrees \(=18=2\times 9\) edges. <span class="answer">✓ Handshaking theorem</span>.</div>
       </div>
     </div>
     <div class="box thm">
@@ -3395,8 +3401,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — handshaking applications</div>
       <div class="steps">
-        <div class="step">10 رؤوس كلٌّ بدرجة 6: المجموع \(=60\Rightarrow 2m=60\Rightarrow m=\) <span class="answer">30 حافّة</span>.</div>
-        <div class="step">هل يمكن لـ 5 رؤوس أن تكون كلّها بدرجة 3؟ المجموع \(=15\) فردي \(\Rightarrow m=7.5\) غير صحيح \(\Rightarrow\) <span class="answer">مستحيل</span>.</div>
+        <div class="step">10 vertices each of degree 6: sum \(=60\Rightarrow 2m=60\Rightarrow m=\) <span class="answer">30 edges</span>.</div>
+        <div class="step">Can 5 vertices all have degree 3? The sum \(=15\) is odd \(\Rightarrow m=7.5\) is not an integer \(\Rightarrow\) <span class="answer">impossible</span>.</div>
       </div>
     </div>
     <div class="box def">
@@ -3475,16 +3481,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">How many edges does \(K_6\) have? \(K_{3,4}\)?</div>
       <div class="steps">
-        <div class="step">\(K_6:\ \binom{6}{2}=15\) حافّة.</div>
-        <div class="step">\(K_{3,4}:\ 3\times4=\) <span class="answer">12 حافّة</span>.</div>
+        <div class="step">\(K_6:\ \binom{6}{2}=15\) edges.</div>
+        <div class="step">\(K_{3,4}:\ 3\times4=\) <span class="answer">12 edges</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Can a graph have degree sequence \(4,4,3,2,1\)?</div>
       <div class="steps">
-        <div class="step">المجموع \(=14\) زوجي \(\Rightarrow m=7\)، وعدد الرؤوس فردية الدرجة \(=2\) (وهو زوجي).</div>
-        <div class="step">الشروط الضرورية متحقّقة \(\Rightarrow\) <span class="answer">ممكن</span>.</div>
+        <div class="step">The sum \(=14\) is even \(\Rightarrow m=7\), and the number of odd-degree vertices \(=2\) (which is even).</div>
+        <div class="step">The necessary conditions are satisfied \(\Rightarrow\) <span class="answer">possible</span>.</div>
       </div>
     </div>
 
@@ -3503,7 +3509,7 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Example · Adjacency matrix of the square graph (a,b,c,d)</div>
       <div class="title">Order \(a,b,c,d\); edges \(a\!-\!b,\,a\!-\!c,\,a\!-\!d,\,b\!-\!d,\,c\!-\!d\).</div>
       <div class="steps">
-        <div class="step">\(A=\begin{bmatrix}0&amp;1&amp;1&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;1&amp;1&amp;0\end{bmatrix}\) — متماثلة وقطرها أصفار (لا حلقات).</div>
+        <div class="step">\(A=\begin{bmatrix}0&amp;1&amp;1&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;0&amp;0&amp;1\\1&amp;1&amp;1&amp;0\end{bmatrix}\) — symmetric with a zero diagonal (no loops).</div>
       </div>
     </div>
     <div class="box def">
@@ -3514,8 +3520,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">Are two graphs with degree sequences \(2,2,2\) and \(2,2,1\) isomorphic?</div>
       <div class="steps">
-        <div class="step">تسلسلا الدرجات مختلفان (\(\{2,2,2\}\ne\{2,2,1\}\)).</div>
-        <div class="step">إذن <span class="answer">غير متشاكلين</span> (لاختلاف ثابت أساسي).</div>
+        <div class="step">The degree sequences differ (\(\{2,2,2\}\ne\{2,2,1\}\)).</div>
+        <div class="step">So they are <span class="answer">not isomorphic</span> (a basic invariant differs).</div>
       </div>
     </div>
 
@@ -3551,10 +3557,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">\(a,d,c,f,e\): مسار <b>بسيط</b> طوله 4.</div>
-        <div class="step">\(d,e,c,a\): ليس مسارًا لأنّ \(e\) غير متّصل بـ \(c\).</div>
-        <div class="step">\(b,c,f,e,b\): <b>دائرة</b> طولها 4.</div>
-        <div class="step">\(a,b,e,d,a,b\): مسار طوله 5 لكنه <b>غير بسيط</b> (تكرّرت الحافّة \(a\!-\!b\)).</div>
+        <div class="step">\(a,d,c,f,e\): a <b>simple</b> path of length 4.</div>
+        <div class="step">\(d,e,c,a\): not a path because \(e\) is not connected to \(c\).</div>
+        <div class="step">\(b,c,f,e,b\): a <b>circuit</b> of length 4.</div>
+        <div class="step">\(a,b,e,d,a,b\): a walk of length 5 but <b>not simple</b> (the edge \(a\!-\!b\) repeats).</div>
       </div>
     </div>
     <div class="box thm">
@@ -3565,8 +3571,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">For \(A=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\), how many length-2 paths from \(v_1\) to \(v_1\)?</div>
       <div class="steps">
-        <div class="step">\(A^2=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)، المدخل \((1,1)=1\).</div>
-        <div class="step">إذن <span class="answer">مسار واحد</span> (وهو \(v_1\!-\!v_2\!-\!v_1\)).</div>
+        <div class="step">\(A^2=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\), the entry \((1,1)=1\).</div>
+        <div class="step">So <span class="answer">one walk</span> (namely \(v_1\!-\!v_2\!-\!v_1\)).</div>
       </div>
     </div>
 
@@ -3606,9 +3612,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">الدرجات: \(\deg 1=2,\ \deg 2=4,\ \deg 5=4,\ \deg 6=4\) (زوجية)، و\(\deg 3=3,\ \deg 4=3\) (فرديتان، بالأخضر).</div>
-        <div class="step">رأسان فرديان بالضبط \(\Rightarrow\) يوجد <b>مسار أويلري</b> يبدأ عند 3 وينتهي عند 4.</div>
-        <div class="step">المسار: <span class="answer">\(3\to6\to5\to2\to6\to4\to5\to1\to2\to3\to4\)</span>.</div>
+        <div class="step">Degrees: \(\deg 1=2,\ \deg 2=4,\ \deg 5=4,\ \deg 6=4\) (even), and \(\deg 3=3,\ \deg 4=3\) (odd, in green).</div>
+        <div class="step">Exactly two odd vertices \(\Rightarrow\) an <b>Euler path</b> exists, starting at 3 and ending at 4.</div>
+        <div class="step">The path: <span class="answer">\(3\to6\to5\to2\to6\to4\to5\to1\to2\to3\to4\)</span>.</div>
       </div>
     </div>
     <div class="box ex">
@@ -3629,8 +3635,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">الدرجات: \(\deg(A)=5,\ \deg(B)=3,\ \deg(C)=3,\ \deg(D)=3\) — أربعة رؤوس فردية.</div>
-        <div class="step">لوجود دائرة أويلر يجب أن تكون كل الدرجات زوجية، وهنا توجد رؤوس فردية \(\Rightarrow\) <span class="answer">لا يوجد مسار يعبر كل جسر مرة واحدة ويعود للبداية</span>.</div>
+        <div class="step">Degrees: \(\deg(A)=5,\ \deg(B)=3,\ \deg(C)=3,\ \deg(D)=3\) — four odd vertices.</div>
+        <div class="step">An Euler circuit requires all degrees to be even, but here there are odd vertices \(\Rightarrow\) <span class="answer">no route crosses every bridge once and returns to the start</span>.</div>
       </div>
     </div>
     <div class="box def">
@@ -3694,25 +3700,25 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         </svg>
       </div>
       <div class="steps">
-        <div class="step">\(G_1\): فيها دائرة هاملتون (مظلّلة بالأخضر) <span class="answer">\(a,b,c,d,e,a\)</span>.</div>
-        <div class="step">\(G_2\): لا دائرة هاملتون (الرأس \(a\) متدلٍّ)، لكن يوجد مسار هاملتون <span class="answer">\(a,b,c,d\)</span>.</div>
-        <div class="step">\(G_3\): <span class="answer">لا دائرة ولا مسار هاملتون</span>.</div>
+        <div class="step">\(G_1\): has a Hamilton circuit (shaded green) <span class="answer">\(a,b,c,d,e,a\)</span>.</div>
+        <div class="step">\(G_2\): no Hamilton circuit (vertex \(a\) is pendant), but there is a Hamilton path <span class="answer">\(a,b,c,d\)</span>.</div>
+        <div class="step">\(G_3\): <span class="answer">neither a Hamilton circuit nor a Hamilton path</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Euler</div>
       <div class="title">Does \(K_4\) have an Euler circuit?</div>
       <div class="steps">
-        <div class="step">في \(K_4\) كل رأس درجته 3 (فردية)، وكلّها فردية (4 رؤوس فردية).</div>
-        <div class="step">إذن <span class="answer">لا دائرة أويلر ولا مسار أويلر</span> (يلزم 0 أو 2 رأسًا فرديًا).</div>
+        <div class="step">In \(K_4\) every vertex has degree 3 (odd), all of them odd (4 odd vertices).</div>
+        <div class="step">So <span class="answer">no Euler circuit and no Euler path</span> (0 or 2 odd vertices are required).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice · Hamilton</div>
       <div class="title">Does \(C_5\) have a Hamilton circuit?</div>
       <div class="steps">
-        <div class="step">\(C_5\) نفسه حلقة تمرّ بكل الرؤوس مرة واحدة وتعود.</div>
-        <div class="step">إذن <span class="answer">نعم</span>، الدائرة هي الحلقة كاملةً \(v_1 v_2 v_3 v_4 v_5 v_1\).</div>
+        <div class="step">\(C_5\) is itself a cycle passing through every vertex once and returning.</div>
+        <div class="step">So <span class="answer">yes</span>, the circuit is the whole cycle \(v_1 v_2 v_3 v_4 v_5 v_1\).</div>
       </div>
     </div>
 
@@ -3748,8 +3754,8 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="cap">Adjacent vertices differ in color. Vertices 1 and 4 are non-adjacent, so both can be blue → 3 colors suffice.</div>
       </div>
       <div class="steps">
-        <div class="step">الرؤوس \(2,1,3\) متبادلة التجاور (مثلّث) فتحتاج 3 ألوان مختلفة على الأقل.</div>
-        <div class="step">الرأس 4 مجاور لـ \(2,3\) فقط، فيأخذ لون 1 (الأزرق). إذن \(\chi(G)=\) <span class="answer">3</span>.</div>
+        <div class="step">Vertices \(2,1,3\) are mutually adjacent (a triangle), so at least 3 different colors are needed.</div>
+        <div class="step">Vertex 4 is adjacent only to \(2,3\), so it takes color 1 (blue). Hence \(\chi(G)=\) <span class="answer">3</span>.</div>
       </div>
     </div>
     <div class="box note">
@@ -3760,16 +3766,16 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
       <div class="tag">Extra Practice</div>
       <div class="title">What is \(\chi(K_n)\)? What is \(\chi\) of a bipartite graph?</div>
       <div class="steps">
-        <div class="step">\(K_n\): كل رأسين متجاوران \(\Rightarrow\) كل رأس بلون مختلف \(\Rightarrow\) \(\chi(K_n)=\) <span class="answer">\(n\)</span>.</div>
-        <div class="step">الرسم الثنائي التجزئة (بلا حلقات فردية) \(\Rightarrow\) <span class="answer">\(\chi=2\)</span> (لونان للجانبين).</div>
+        <div class="step">\(K_n\): every two vertices are adjacent \(\Rightarrow\) each vertex needs a different color \(\Rightarrow\) \(\chi(K_n)=\) <span class="answer">\(n\)</span>.</div>
+        <div class="step">A bipartite graph (no odd cycles) \(\Rightarrow\) <span class="answer">\(\chi=2\)</span> (two colors for the two sides).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Chromatic number of an even cycle \(C_4\) vs an odd cycle \(C_5\)?</div>
       <div class="steps">
-        <div class="step">\(C_4\) (زوجي): لونان بالتناوب \(\Rightarrow\chi=2\).</div>
-        <div class="step">\(C_5\) (فردي): لا يكفي لونان \(\Rightarrow\chi=\) <span class="answer">3</span>.</div>
+        <div class="step">\(C_4\) (even): two alternating colors \(\Rightarrow\chi=2\).</div>
+        <div class="step">\(C_5\) (odd): two colors are not enough \(\Rightarrow\chi=\) <span class="answer">3</span>.</div>
       </div>
     </div>
 
@@ -3809,9 +3815,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — which graphs are trees?</div>
       <div class="steps">
-        <div class="step">\(G_1,G_2\): متّصلان وخاليان من الدوائر \(\Rightarrow\) <span class="answer">شجرتان</span>.</div>
-        <div class="step">\(G_3\): يحتوي الدائرة \(e,b,a,d,e\) \(\Rightarrow\) ليس شجرة.</div>
-        <div class="step">\(G_4\): غير متّصل \(\Rightarrow\) ليس شجرة (قد يكون غابة).</div>
+        <div class="step">\(G_1,G_2\): connected and acyclic \(\Rightarrow\) <span class="answer">trees</span>.</div>
+        <div class="step">\(G_3\): contains the cycle \(e,b,a,d,e\) \(\Rightarrow\) not a tree.</div>
+        <div class="step">\(G_4\): disconnected \(\Rightarrow\) not a tree (it may be a forest).</div>
       </div>
     </div>
     <div class="box def">
@@ -3863,10 +3869,10 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="cap">Root a (gold). a→{b,f,g}; b→c; g→{h,i,j}; c→{d,e}; h→k; j→{l,m}.</div>
       </div>
       <div class="steps">
-        <div class="step">والد \(c\) هو \(b\). أبناء \(g\): \(h,i,j\). أشقّاء \(h\): \(i,j\).</div>
-        <div class="step">أسلاف \(e\): \(c,b,a\). أحفاد \(b\): \(c,d,e\).</div>
-        <div class="step">الرؤوس الداخلية: <span class="answer">\(a,b,c,g,h,j\)</span>. الأوراق: <span class="answer">\(d,e,f,i,k,l,m\)</span>.</div>
-        <div class="step">الشجرة الجزئية الجذرها \(g\): \(g\) مع \(h,i,j\) وأبنائها \(k,l,m\).</div>
+        <div class="step">The parent of \(c\) is \(b\). Children of \(g\): \(h,i,j\). Siblings of \(h\): \(i,j\).</div>
+        <div class="step">Ancestors of \(e\): \(c,b,a\). Descendants of \(b\): \(c,d,e\).</div>
+        <div class="step">Internal vertices: <span class="answer">\(a,b,c,g,h,j\)</span>. Leaves: <span class="answer">\(d,e,f,i,k,l,m\)</span>.</div>
+        <div class="step">The subtree rooted at \(g\): \(g\) together with \(h,i,j\) and their children \(k,l,m\).</div>
       </div>
     </div>
     <div class="box def">
@@ -3876,9 +3882,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — full m-ary?</div>
       <div class="steps">
-        <div class="step">\(T_1\): كل رأس داخلي له طفلان \(\Rightarrow\) <span class="answer">شجرة ثنائية كاملة</span> (full binary).</div>
-        <div class="step">\(T_2\): ثلاثة أطفال لكل داخلي \(\Rightarrow\) full 3-ary؛ \(T_3\): خمسة \(\Rightarrow\) full 5-ary.</div>
-        <div class="step">\(T_4\): بعض الرؤوس لها طفلان وأخرى ثلاثة \(\Rightarrow\) <span class="answer">ليست full m-ary لأي \(m\)</span>.</div>
+        <div class="step">\(T_1\): every internal vertex has two children \(\Rightarrow\) <span class="answer">a full binary tree</span>.</div>
+        <div class="step">\(T_2\): three children per internal vertex \(\Rightarrow\) full 3-ary; \(T_3\): five \(\Rightarrow\) full 5-ary.</div>
+        <div class="step">\(T_4\): some vertices have two children and others three \(\Rightarrow\) <span class="answer">not full m-ary for any \(m\)</span>.</div>
       </div>
     </div>
 
@@ -3908,9 +3914,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — levels &amp; height</div>
       <div class="steps">
-        <div class="step">الجذر \(a\) عند المستوى 0؛ \(b,j,k\) عند المستوى 1؛ \(c,e,f,l\) عند المستوى 2.</div>
-        <div class="step">\(d,g,i,m,n\) عند المستوى 3؛ و\(h\) عند المستوى 4.</div>
-        <div class="step">الارتفاع = أكبر مستوى = <span class="answer">4</span>.</div>
+        <div class="step">The root \(a\) is at level 0; \(b,j,k\) at level 1; \(c,e,f,l\) at level 2.</div>
+        <div class="step">\(d,g,i,m,n\) at level 3; and \(h\) at level 4.</div>
+        <div class="step">Height = the largest level = <span class="answer">4</span>.</div>
       </div>
     </div>
     <div class="box def">
@@ -3920,31 +3926,31 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
     <div class="box ex">
       <div class="tag">Example · From slides — balanced?</div>
       <div class="steps">
-        <div class="step">\(T_1,T_3\): كل الأوراق عند المستوى \(h\) أو \(h-1\) \(\Rightarrow\) <span class="answer">متوازنتان</span>.</div>
-        <div class="step">\(T_2\): أوراق عند المستويات 2 و3 و4 \(\Rightarrow\) <span class="answer">غير متوازنة</span>.</div>
+        <div class="step">\(T_1,T_3\): all leaves are at level \(h\) or \(h-1\) \(\Rightarrow\) <span class="answer">balanced</span>.</div>
+        <div class="step">\(T_2\): leaves at levels 2, 3, and 4 \(\Rightarrow\) <span class="answer">not balanced</span>.</div>
       </div>
     </div>
     <div class="box ex">
       <div class="tag">Example · Theorem 4 in action</div>
       <div class="title">A full binary tree (\(m=2\)) has \(i=5\) internal vertices. Find \(n\) and \(l\).</div>
       <div class="steps">
-        <div class="step">\(n=mi+1=2(5)+1=11\) رأسًا.</div>
-        <div class="step">\(l=(m-1)i+1=(1)(5)+1=\) <span class="answer">6 أوراق</span>.</div>
+        <div class="step">\(n=mi+1=2(5)+1=11\) vertices.</div>
+        <div class="step">\(l=(m-1)i+1=(1)(5)+1=\) <span class="answer">6 leaves</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">A tree has 12 vertices. How many edges?</div>
       <div class="steps">
-        <div class="step">بالنظرية 2: \(n-1=12-1=\) <span class="answer">11 حافّة</span>.</div>
+        <div class="step">By Theorem 2: \(n-1=12-1=\) <span class="answer">11 edges</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">A full 3-ary tree has 100 leaves. How many internal vertices?</div>
       <div class="steps">
-        <div class="step">\(i=\dfrac{l-1}{m-1}=\dfrac{100-1}{3-1}=\dfrac{99}{2}=49.5\) — غير صحيح!</div>
-        <div class="step">إذن <span class="answer">لا توجد</span> شجرة 3-ary كاملة بـ 100 ورقة بالضبط (يجب أن يكون \(l-1\) قابلًا للقسمة على \(m-1=2\)).</div>
+        <div class="step">\(i=\dfrac{l-1}{m-1}=\dfrac{100-1}{3-1}=\dfrac{99}{2}=49.5\) — not an integer!</div>
+        <div class="step">So <span class="answer">there is no</span> full 3-ary tree with exactly 100 leaves (\(l-1\) must be divisible by \(m-1=2\)).</div>
       </div>
     </div>
 
@@ -3983,9 +3989,9 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="cap">Green = spanning-tree edges; dashed = removed edges (b-f, c-f, c-g) that lay on cycles.</div>
       </div>
       <div class="steps">
-        <div class="step">الرسم متّصل لكنه ليس شجرة (فيه دوائر). نحذف حوافّ من الدوائر دون فصل الرسم.</div>
-        <div class="step">نُبقي \(a\!-\!b,\ b\!-\!c,\ c\!-\!d,\ a\!-\!e,\ e\!-\!f,\ f\!-\!g\): ستّ حوافّ تربط الرؤوس السبعة بلا دورة.</div>
-        <div class="step">هذه <span class="answer">شجرة ممتدّة</span> (الشجرة الممتدّة ليست وحيدة — اختيارات حذف مختلفة تعطي أشجارًا مختلفة).</div>
+        <div class="step">The graph is connected but not a tree (it has cycles). Remove edges from the cycles without disconnecting the graph.</div>
+        <div class="step">Keep \(a\!-\!b,\ b\!-\!c,\ c\!-\!d,\ a\!-\!e,\ e\!-\!f,\ f\!-\!g\): six edges connecting the seven vertices with no cycle.</div>
+        <div class="step">This is a <span class="answer">spanning tree</span> (it is not unique — different removal choices give different trees).</div>
       </div>
     </div>
     <div class="box thm">
@@ -4042,25 +4048,25 @@ svg .glabel{fill:var(--brand-2);font-family:var(--mono);font-weight:700;font-siz
         <div class="cap">Green edges form the MST: B-D(3), A-E(4), F-D(4), C-E(6), A-F(7).</div>
       </div>
       <div class="steps">
-        <div class="step">الحوافّ مرتّبة تصاعديًا: \(3(BD),4(AE),4(FD),5(BF),6(CE),7(AC),7(AF),7(EB),8(CB)\).</div>
-        <div class="step">نأخذ \(BD(3)\) ✓، \(AE(4)\) ✓، \(FD(4)\) ✓، ثم \(BF(5)\) تُنشئ دورة \(B\!-\!D\!-\!F\) ✗ نتجاوزها.</div>
-        <div class="step">\(CE(6)\) ✓، ثم \(AC(7)\) تُنشئ دورة ✗، ثم \(AF(7)\) ✓ تربط الكتلتين \(\Rightarrow\) اكتملت 5 حوافّ.</div>
-        <div class="step">الشجرة الدنيا = \(\{BD,AE,FD,CE,AF\}\) ووزنها \(3+4+4+6+7=\) <span class="answer">24</span>.</div>
+        <div class="step">Edges sorted in increasing order: \(3(BD),4(AE),4(FD),5(BF),6(CE),7(AC),7(AF),7(EB),8(CB)\).</div>
+        <div class="step">Take \(BD(3)\) ✓, \(AE(4)\) ✓, \(FD(4)\) ✓, then \(BF(5)\) forms the cycle \(B\!-\!D\!-\!F\) ✗ so skip it.</div>
+        <div class="step">\(CE(6)\) ✓, then \(AC(7)\) forms a cycle ✗, then \(AF(7)\) ✓ joins the two components \(\Rightarrow\) 5 edges complete.</div>
+        <div class="step">The minimum spanning tree = \(\{BD,AE,FD,CE,AF\}\) with weight \(3+4+4+6+7=\) <span class="answer">24</span>.</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">A triangle has edges of weight \(2,3,4\). What is its MST weight?</div>
       <div class="steps">
-        <div class="step">3 رؤوس \(\Rightarrow\) الشجرة \(n-1=2\) حافّة. نختار الأرخص دون دورة: \(2\) ثم \(3\).</div>
-        <div class="step">الوزن = \(2+3=\) <span class="answer">5</span> (نتجاوز حافّة الوزن 4 لأنها تُكمل الدورة).</div>
+        <div class="step">3 vertices \(\Rightarrow\) the tree has \(n-1=2\) edges. Pick the cheapest without a cycle: \(2\) then \(3\).</div>
+        <div class="step">Weight = \(2+3=\) <span class="answer">5</span> (skip the weight-4 edge because it would close the cycle).</div>
       </div>
     </div>
     <div class="box extra">
       <div class="tag">Extra Practice</div>
       <div class="title">Why must an MST have exactly \(n-1\) edges?</div>
       <div class="steps">
-        <div class="step">لأنها شجرة ممتدّة تشمل \(n\) رأسًا، وكل شجرة بـ \(n\) رأسًا لها <span class="answer">\(n-1\) حافّة</span> (نظرية 2). أقل من ذلك يفصل الرسم، وأكثر يُنشئ دورة.</div>
+        <div class="step">Because it is a spanning tree covering \(n\) vertices, and every tree on \(n\) vertices has <span class="answer">\(n-1\) edges</span> (Theorem 2). Fewer disconnects the graph, more creates a cycle.</div>
       </div>
     </div>
 
